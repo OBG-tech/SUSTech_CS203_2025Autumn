@@ -26,7 +26,6 @@ public class ProblemF {
             cha[i][0] = planets[i][1] - planets[i][0];
             cha[i][1] = i;
         }
-        long[][] SortedCha = Sort(cha,0,cha.length - 1);
         Max = chaMax[0];
         for(int i = 0; i < n; i++){
             if(Max[0] < chaMax[i][0]){
@@ -34,7 +33,14 @@ public class ProblemF {
             }
         }
         planets[(int)Max[1]][1] = planets[(int)Max[1]][0] * many2;
-        for(int i = 0; i < StrengthNum - 1; i++){
+        planets[(int)Max[1]][0] = 0;
+        StrengthNum--;
+        for(int i = 0; i < n; i++){
+            cha[i][0] = planets[i][1] - planets[i][0];
+            cha[i][1] = i;
+        }
+        long[][] SortedCha = Sort(cha,0,cha.length - 1);
+        for(int i = 0; i < StrengthNum; i++){
             if(planets[(int)SortedCha[i][1]][0] > planets[(int)SortedCha[i][1]][1]){
                 planets[(int)SortedCha[i][1]][1] = planets[(int)SortedCha[i][1]][0];
             }

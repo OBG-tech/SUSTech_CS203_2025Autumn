@@ -1,8 +1,10 @@
 import java.util.*;
 public class Main {
     public static void main(String[] args) {
-        int n = 60 * 1048576 + 2353423 + 50 + 1000 + 10000000;
+        long n = 10000 + 60 + (long)1048576 * 100000000;
         System.out.println(n);
+        double m = Math.pow(2,20);
+        System.out.println(m);
     }
     static void fun(int n) {
         n++;
