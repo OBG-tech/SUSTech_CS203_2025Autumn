@@ -1,0 +1,132 @@
+import java.io.*;
+import java.util.*;
+
+public class ProblemF {
+    public static void main(String[] args) {
+        QReader in = new QReader();
+        QWriter out = new QWriter();
+
+        int n = in.nextInt();
+        int HightNum = in.nextInt();
+        int StrengthNum = in.nextInt();
+        int[][] planets = new int[n][2];
+        int StrengthSum = 0;
+        for (int i = 0; i < n; i++) {
+            planets[i][0] = in.nextInt();
+            planets[i][1] = in.nextInt();
+        }
+
+
+//        for(int i = 0; i < n; i++){
+//            StrengthSum += SortedPlanets[i][1];
+//        }
+        out.println(StrengthSum);
+        out.close();
+    }
+
+    static int[][] Sort(int[][] arr,int l, int r){
+        if(l >= r) return arr;
+
+        int mid = (l + r) / 2;
+        Sort(arr, l, mid);
+        Sort(arr, mid + 1, r);
+
+        return merge(arr, l, mid, r);
+    }
+
+
+    static int[][] merge(int[][]arr,int l, int mid,int r){
+        int n1 = mid - l + 1;
+        int n2 = r - mid;
+        int[][] left = new int[n1][2];
+        int[][] right = new int[n2][2];
+        for(int i = 0; i < n1; i++) left[i] = arr[l + i];
+        for(int j = 0; j < n2; j++) right[j] = arr[mid + 1 + j];
+
+        int i = 0, j = 0, k = l;
+
+        while(i < n1 && j < n2){
+            if(left[i][0] <= right[j][0]){
+                arr[k++] = left[i++];
+            }else{
+                arr[k++] = right[j++];
+            }
+        }
+        while(i < n1) arr[k++] = left[i++];
+        while(j < n2) arr[k++] = right[j++];
+
+        return arr;
+    }
+}
+
+class QReader {
+    private BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+    private StringTokenizer tokenizer = new StringTokenizer("");
+
+    private String innerNextLine() {
+        try {
+            return reader.readLine();
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    public boolean hasNext() {
+        while (!tokenizer.hasMoreTokens()) {
+            String nextLine = innerNextLine();
+            if (nextLine == null) {
+                return false;
+            }
+            tokenizer = new StringTokenizer(nextLine);
+        }
+        return true;
+    }
+
+    public String nextLine() {
+        tokenizer = new StringTokenizer("");
+        return innerNextLine();
+    }
+
+    public String next() {
+        hasNext();
+        return tokenizer.nextToken();
+    }
+
+    public int nextInt() {
+        return Integer.parseInt(next());
+    }
+
+    public long nextLong() {
+        return Long.parseLong(next());
+    }
+}
+
+class QWriter implements Closeable {
+    private BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+
+    public void print(Object object) {
+        try {
+            writer.write(object.toString());
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    public void println(Object object) {
+        try {
+            writer.write(object.toString());
+            writer.write("\n");
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    @Override
+    public void close() {
+        try {
+            writer.close();
+        } catch (IOException e) {
+            return;
+        }
+    }
+}
