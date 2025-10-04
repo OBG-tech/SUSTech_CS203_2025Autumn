@@ -1,14 +1,7 @@
 import java.util.*;
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-//        int T = sc.nextInt();
-//        int[] arr = new int[T];
-//        for (int i = 0; i < T; i++) {
-//            arr[i] = sc.nextInt();
-//        }
-        fun(n);
+        int n = 60 * 1048576 + 2353423 + 50 + 1000 + 10000000;
         System.out.println(n);
     }
     static void fun(int n) {

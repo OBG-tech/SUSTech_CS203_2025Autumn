@@ -9,16 +9,16 @@ public class ProblemF {
         int n = in.nextInt();
         int HightNum = in.nextInt();
         int StrengthNum = in.nextInt();
-        int[][] planets = new int[n][2];
-        int StrengthSum = 0;
+        long[][] planets = new long[n][2];
+        long StrengthSum = 0;
         for (int i = 0; i < n; i++) {
             planets[i][0] = in.nextInt();
             planets[i][1] = in.nextInt();
         }
-        int[][] chaMax = new int[n][2];
-        int[] Max = new int[2];
-        int many2 = (int)Math.pow(2, HightNum);
-        int[][] cha = new int[n][2];
+        long[][] chaMax = new long[n][2];
+        long[] Max = new long[2];
+        long many2 = (long)Math.pow(2, HightNum);
+        long[][] cha = new long[n][2];
 
         for(int i = 0; i < n; i++){
             chaMax[i][0] = planets[i][0] * many2 - planets[i][1];
@@ -26,17 +26,17 @@ public class ProblemF {
             cha[i][0] = planets[i][1] - planets[i][0];
             cha[i][1] = i;
         }
-        int[][] SortedCha = Sort(cha,0,cha.length - 1);
+        long[][] SortedCha = Sort(cha,0,cha.length - 1);
         Max = chaMax[0];
         for(int i = 0; i < n; i++){
             if(Max[0] < chaMax[i][0]){
                 Max = chaMax[i];
             }
         }
-        planets[Max[1]][1] = planets[Max[1]][0] * many2;
+        planets[(int)Max[1]][1] = planets[(int)Max[1]][0] * many2;
         for(int i = 0; i < StrengthNum - 1; i++){
-            if(planets[SortedCha[i][1]][0] > planets[SortedCha[i][1]][1]){
-                planets[SortedCha[i][1]][1] = planets[SortedCha[i][1]][0];
+            if(planets[(int)SortedCha[i][1]][0] > planets[(int)SortedCha[i][1]][1]){
+                planets[(int)SortedCha[i][1]][1] = planets[(int)SortedCha[i][1]][0];
             }
         }
 
@@ -47,7 +47,7 @@ public class ProblemF {
         out.close();
     }
 
-    static int[][] Sort(int[][] arr,int l, int r){
+    static long[][] Sort(long[][] arr,int l, int r){
         if(l >= r) return arr;
 
         int mid = (l + r) / 2;
@@ -58,11 +58,11 @@ public class ProblemF {
     }
 
 
-    static int[][] merge(int[][]arr,int l, int mid,int r){
+    static long[][] merge(long[][]arr,int l, int mid,int r){
         int n1 = mid - l + 1;
         int n2 = r - mid;
-        int[][] left = new int[n1][2];
-        int[][] right = new int[n2][2];
+        long[][] left = new long[n1][2];
+        long[][] right = new long[n2][2];
         for(int i = 0; i < n1; i++) left[i] = arr[l + i];
         for(int j = 0; j < n2; j++) right[j] = arr[mid + 1 + j];
 
