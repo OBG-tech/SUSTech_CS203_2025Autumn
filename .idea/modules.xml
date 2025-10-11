@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/week1/week1.iml" filepath="$PROJECT_DIR$/week1/week1.iml" />
       <module fileurl="file://$PROJECT_DIR$/week2/week2.iml" filepath="$PROJECT_DIR$/week2/week2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/week5/week5.iml" filepath="$PROJECT_DIR$/week5/week5.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/数据结构与算法分析.iml" filepath="$PROJECT_DIR$/.idea/数据结构与算法分析.iml" />
     </modules>
   </component>

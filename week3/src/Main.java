@@ -1,7 +1,7 @@
 import java.util.*;
 public class Main {
     public static void main(String[] args) {
-        long n = 10000 + 60 + (long)1048576 * 100000000;
+        long n = 100 * 1048576 + 60 + 100;
         System.out.println(n);
         double m = Math.pow(2,20);
         System.out.println(m);

@@ -1,3 +1,5 @@
+package src;
+
 import java.io.*;
 import java.util.*;
 
@@ -14,6 +16,14 @@ public class ProblemF {
         for (int i = 0; i < n; i++) {
             planets[i][0] = in.nextInt();
             planets[i][1] = in.nextInt();
+        }
+        if(StrengthNum == 0){
+            for(int i = 0; i < n; i++){
+                StrengthSum += planets[i][1];
+            }
+            out.println(StrengthSum);
+            out.close();
+            return;
         }
         long[][] chaMax = new long[n][2];
         long[] Max = new long[2];
