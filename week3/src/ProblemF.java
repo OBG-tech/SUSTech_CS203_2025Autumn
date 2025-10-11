@@ -58,7 +58,7 @@ public class ProblemF {
         }
         long[] MaxSuperCha = SuperCha[0];
         for(int i = 1; i < n; i++){
-            if(SuperCha[i][0] < MaxSuperCha[0]){
+            if(SuperCha[i][0] > MaxSuperCha[0]){
                 MaxSuperCha = SuperCha[i];
             }
         }
