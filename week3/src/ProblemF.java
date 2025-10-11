@@ -1,5 +1,5 @@
 import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class ProblemF {
     public static void main(String[] args) {
@@ -25,64 +25,52 @@ public class ProblemF {
             return;
         }
 
-        long many2 = pow(HightNum);
+        long[][] chaMax = new long[n][2];
+        long[] Max = new long[2];
+        long many2 = (long) Math.pow(2, HightNum);
         long[][] cha = new long[n][2];
+
         for (int i = 0; i < n; i++) {
             cha[i][0] = planets[i][1] - planets[i][0];
             cha[i][1] = i;
         }
-        long[][] SortedCha = new long[n][2];
-        SortedCha = copyRange(cha, 0, n);
-        Sort(SortedCha, 0, cha.length - 1);
-        long count = 0;
+        long[][] tempCha = Arrays.copyOfRange(cha, 0, n);
+        Sort(tempCha, 0, tempCha.length - 1);
+        long[] AllCha = new long[n + 1];
+        AllCha[0] = 0;
+        for(int i = 1; i <= n; i++){
+            AllCha[i] += AllCha[i - 1] - tempCha[i - 1][0];
+        }
 
-        long[] UpdatePlanets = new long[n];
-        boolean[] UpdatePlanetFlag = new boolean[n];
+        for(int i = 0; i < n; i++){
+
+            chaMax[i][0] = planets[i][0] * many2 - planets[i][1];
+            chaMax[i][1] = i;
+        }
+
+        Max = chaMax[0];
         for (int i = 0; i < n; i++) {
-            if (i < StrengthNum && SortedCha[i][0] < 0) {
-                UpdatePlanets[(int) SortedCha[i][1]] = planets[(int) SortedCha[i][1]][0];//
-                UpdatePlanetFlag[(int) SortedCha[i][1]] = true;
-                count++;
-            } else {
-                UpdatePlanets[(int) SortedCha[i][1]] = planets[(int) SortedCha[i][1]][1];//
-            }
-        }
-        if (HightNum == 0) {
-            for (int i = 0; i < n; i++) {
-                StrengthSum += UpdatePlanets[i];
-            }
-            out.println(StrengthSum);
-            out.close();
-            return;
-        }
-
-        long[][] SuperCha = new long[n][2];
-        for (int i = 0; i < n; i++) {
-            if (UpdatePlanetFlag[i] || count == 0) {
-                SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i];
-            } else {
-                SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i] - cha[(int) count - 1][0];
-            }
-            SuperCha[i][1] = i;
-        }
-        long[] MaxSuperCha = SuperCha[0];
-        for (int i = 1; i < n; i++) {
-            if (SuperCha[i][0] > MaxSuperCha[0]) {
-                MaxSuperCha = SuperCha[i];
+            if (Max[0] < chaMax[i][0]) {
+                Max = chaMax[i];
             }
         }
 
-        if (planets[(int)MaxSuperCha[1]][0] * many2 > UpdatePlanets[(int) MaxSuperCha[1]]) {
-            if (count != StrengthNum || UpdatePlanetFlag[(int) MaxSuperCha[1]]) {
-                UpdatePlanets[(int) MaxSuperCha[1]] = planets[(int) MaxSuperCha[1]][0] * many2;
-            } else {
-                UpdatePlanets[(int) SortedCha[(int) count - 1][1]] = planets[(int) SortedCha[(int) count - 1][1]][1];
-                UpdatePlanets[(int) MaxSuperCha[1]] = planets[(int) MaxSuperCha[1]][0] * many2;
+        if (planets[(int) Max[1]][1] < planets[(int) Max[1]][0] * many2 && HightNum != 0) {
+            planets[(int) Max[1]][1] = planets[(int) Max[1]][0] * many2;
+            planets[(int) Max[1]][0] = 0;
+            StrengthNum--;
+            cha[(int) Max[1]][0] = Integer.MAX_VALUE;
+        }
+
+        long[][] SortedCha = Sort(cha, 0, cha.length - 1);
+        for (int i = 0; i < StrengthNum && i < n - 1; i++) {
+            if (planets[(int) SortedCha[i][1]][0] > planets[(int) SortedCha[i][1]][1]) {
+                planets[(int) SortedCha[i][1]][1] = planets[(int) SortedCha[i][1]][0];
             }
         }
 
         for (int i = 0; i < n; i++) {
-            StrengthSum += UpdatePlanets[i];
+            StrengthSum += planets[i][1];
         }
         out.println(StrengthSum);
         out.close();
@@ -120,22 +108,6 @@ public class ProblemF {
         while (j < n2) arr[k++] = right[j++];
 
         return arr;
-    }
-
-    static long pow(int a) {
-        long res = 1;
-        for (int i = 0; i < a; i++) {
-            res *= 2;
-        }
-        return res;
-    }
-
-    static long[][] copyRange(long[][] arr, int from, int to) {
-        long[][] result = new long[to - from][2];
-        for (int i = from; i < to; i++) {
-            result[i - from] = arr[i];
-        }
-        return result;
     }
 }
 
