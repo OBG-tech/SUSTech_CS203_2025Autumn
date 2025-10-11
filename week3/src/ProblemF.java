@@ -1,7 +1,5 @@
-package src;
-
 import java.io.*;
-import java.util.*;
+import java.util.StringTokenizer;
 
 public class ProblemF {
     public static void main(String[] args) {
@@ -40,40 +38,50 @@ public class ProblemF {
 
         long[] UpdatePlanets = new long[n];
         boolean[] UpdatePlanetFlag = new boolean[n];
-        for(int i = 0; i < n; i++){
-            if(i < StrengthNum && SortedCha[i][0] < 0){
-                UpdatePlanets[(int)SortedCha[i][1]] = planets[(int)SortedCha[i][1]][0];//非排序
-                UpdatePlanetFlag[(int)SortedCha[i][1]] = true;
+        for (int i = 0; i < n; i++) {
+            if (i < StrengthNum && SortedCha[i][0] < 0) {
+                UpdatePlanets[(int) SortedCha[i][1]] = planets[(int) SortedCha[i][1]][0];//
+                UpdatePlanetFlag[(int) SortedCha[i][1]] = true;
                 count++;
-            }else{
-                UpdatePlanets[(int)SortedCha[i][1]] = planets[(int)SortedCha[i][1]][1];//非排序
+            } else {
+                UpdatePlanets[(int) SortedCha[i][1]] = planets[(int) SortedCha[i][1]][1];//
             }
+        }
+        if (HightNum == 0) {
+            for (int i = 0; i < n; i++) {
+                StrengthSum += UpdatePlanets[i];
+            }
+            out.println(StrengthSum);
+            out.close();
+            return;
         }
 
         long[][] SuperCha = new long[n][2];
-        for(int i = 0; i < n; i++){
-            if(UpdatePlanetFlag[i]) {
+        for (int i = 0; i < n; i++) {
+            if (UpdatePlanetFlag[i] || count == 0) {
                 SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i];
-            }
-            else{
-                SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i] - cha[(int)count - 1][0];
+            } else {
+                SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i] - cha[(int) count - 1][0];
             }
             SuperCha[i][1] = i;
         }
         long[] MaxSuperCha = SuperCha[0];
-        for(int i = 1; i < n; i++){
-            if(SuperCha[i][0] > MaxSuperCha[0]){
+        for (int i = 1; i < n; i++) {
+            if (SuperCha[i][0] > MaxSuperCha[0]) {
                 MaxSuperCha = SuperCha[i];
             }
         }
-        if(count != StrengthNum || UpdatePlanetFlag[(int)MaxSuperCha[1]]){
-            UpdatePlanets[(int)MaxSuperCha[1]] = planets[(int)MaxSuperCha[1]][0] * many2;
-        }else{
-            UpdatePlanets[(int)SortedCha[(int)count - 1][1]] = planets[(int)SortedCha[(int)count - 1][1]][1];
-            UpdatePlanets[(int)MaxSuperCha[1]] = planets[(int)MaxSuperCha[1]][0] * many2;
+
+        if (planets[(int)MaxSuperCha[1]][0] * many2 > UpdatePlanets[(int) MaxSuperCha[1]]) {
+            if (count != StrengthNum || UpdatePlanetFlag[(int) MaxSuperCha[1]]) {
+                UpdatePlanets[(int) MaxSuperCha[1]] = planets[(int) MaxSuperCha[1]][0] * many2;
+            } else {
+                UpdatePlanets[(int) SortedCha[(int) count - 1][1]] = planets[(int) SortedCha[(int) count - 1][1]][1];
+                UpdatePlanets[(int) MaxSuperCha[1]] = planets[(int) MaxSuperCha[1]][0] * many2;
+            }
         }
 
-        for(int i = 0; i < n; i++){
+        for (int i = 0; i < n; i++) {
             StrengthSum += UpdatePlanets[i];
         }
         out.println(StrengthSum);
@@ -114,10 +122,10 @@ public class ProblemF {
         return arr;
     }
 
-    static long pow(int a){
-        long res=1;
-        for(int i=0;i<a;i++){
-            res*=2;
+    static long pow(int a) {
+        long res = 1;
+        for (int i = 0; i < a; i++) {
+            res *= 2;
         }
         return res;
     }
