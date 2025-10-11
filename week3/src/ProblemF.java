@@ -1,7 +1,7 @@
 package src;
 
 import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class ProblemF {
     public static void main(String[] args) {
@@ -33,13 +33,17 @@ public class ProblemF {
             cha[i][0] = planets[i][1] - planets[i][0];
             cha[i][1] = i;
         }
-        long[][] SortedCha = Sort(cha, 0, n - 1);
+        long[][] SortedCha = new long[n][2];
+        SortedCha = copyRange(cha, 0, n);
+        Sort(SortedCha, 0, cha.length - 1);
         long count = 0;
 
         long[] UpdatePlanets = new long[n];
+        boolean[] UpdatePlanetFlag = new boolean[n];
         for(int i = 0; i < n; i++){
             if(i < StrengthNum && SortedCha[i][0] < 0){
                 UpdatePlanets[(int)SortedCha[i][1]] = planets[(int)SortedCha[i][1]][0];//非排序
+                UpdatePlanetFlag[(int)SortedCha[i][1]] = true;
                 count++;
             }else{
                 UpdatePlanets[(int)SortedCha[i][1]] = planets[(int)SortedCha[i][1]][1];//非排序
@@ -48,11 +52,11 @@ public class ProblemF {
 
         long[][] SuperCha = new long[n][2];
         for(int i = 0; i < n; i++){
-            if(i < count) {
+            if(UpdatePlanetFlag[i]) {
                 SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i];
             }
             else{
-                SuperCha[i][0] = planets[i][1] * many2 - UpdatePlanets[i] - cha[(int)count - 1][0];
+                SuperCha[i][0] = planets[i][0] * many2 - UpdatePlanets[i] - cha[(int)count - 1][0];
             }
             SuperCha[i][1] = i;
         }
@@ -62,10 +66,10 @@ public class ProblemF {
                 MaxSuperCha = SuperCha[i];
             }
         }
-        if(count == StrengthNum){
-            UpdatePlanets[(int)SortedCha[(int)count - 1][1]] = planets[(int)SortedCha[(int)count - 1][1]][1];
+        if(count != StrengthNum || UpdatePlanetFlag[(int)MaxSuperCha[1]]){
             UpdatePlanets[(int)MaxSuperCha[1]] = planets[(int)MaxSuperCha[1]][0] * many2;
         }else{
+            UpdatePlanets[(int)SortedCha[(int)count - 1][1]] = planets[(int)SortedCha[(int)count - 1][1]][1];
             UpdatePlanets[(int)MaxSuperCha[1]] = planets[(int)MaxSuperCha[1]][0] * many2;
         }
 
@@ -109,12 +113,21 @@ public class ProblemF {
 
         return arr;
     }
+
     static long pow(int a){
         long res=1;
         for(int i=0;i<a;i++){
             res*=2;
         }
         return res;
+    }
+
+    static long[][] copyRange(long[][] arr, int from, int to) {
+        long[][] result = new long[to - from][2];
+        for (int i = from; i < to; i++) {
+            result[i - from] = arr[i];
+        }
+        return result;
     }
 }
 
