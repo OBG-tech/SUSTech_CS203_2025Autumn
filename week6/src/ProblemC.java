@@ -1,14 +1,14 @@
 import java.io.*;
 import java.util.StringTokenizer;
 
-public class ProblemC {
+public class ProblemC{
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
 
         int T = in.nextInt();
 
-        for(int i = 0; i < T; i++){
+        for (int i = 0; i < T; i++) {
             int m = in.nextInt();//numbers
             int n = in.nextInt();//change times
             Node head = new Node((int) 2e9);
@@ -24,65 +24,75 @@ public class ProblemC {
                 tail.pre = temp;
             }
 
-            for(int j = 0; j < n; j++){
+            for (int j = 0; j < n; j++) {
                 int x1 = in.nextInt();
                 int x2 = in.nextInt();
                 int x3 = in.nextInt();
                 int x4 = in.nextInt();
                 Node tempCur = head.next;
-                Node nodeX1 = null;
-                Node nodeX2 = null;
-                Node nodeX3 = null;
-                Node nodeX4 = null;
-                while(true){
-                    if(tempCur.value == x1){
+                Node nodeX1 = head;
+                Node nodeX2 = head;
+                Node nodeX3 = tail;
+                Node nodeX4 = tail;
+                while (true) {
+                    if (tempCur.value == x1) {
                         nodeX1 = tempCur;
-                    }
-                    else if(tempCur.value == x2){
+                    } else if (tempCur.value == x2) {
                         nodeX2 = tempCur;
+                        break;
+                    }
+                    if(nodeX1.value == x2){
+                        nodeX2 = nodeX1;
                         break;
                     }
                     tempCur = tempCur.next;
                 }
 
                 tempCur = tail.pre;
-                while(true){
-                    if(tempCur.value == x4){
+                while (true) {
+                    if (tempCur.value == x4) {
                         nodeX4 = tempCur;
-                    }
-                    else if(tempCur.value == x3){
+                    } else if (tempCur.value == x3) {
                         nodeX3 = tempCur;
+                        break;
+                    }
+                    if(nodeX4.value == x3) {
+                        nodeX3 = nodeX4;
                         break;
                     }
                     tempCur = tempCur.pre;
                 }
 
-                if (nodeX1 != null) {
-                    Node X1pre = nodeX1.pre;
-                }
-                if (nodeX2 != null) {
-                    Node X2next = nodeX2.next;
-                }
-                if (nodeX3 != null) {
-                    Node X3pre = nodeX3.pre;
-                }
-                if (nodeX4 != null) {
-                    Node X4next = nodeX4.next;
-                }
+                boolean spacialFlag = false;
+                Node X1pre = nodeX1.pre;
+                Node X2next = nodeX2.next;
+                Node X3pre = nodeX3.pre;
+                Node X4next = nodeX4.next;
+                if(nodeX2.next == nodeX3) spacialFlag = true;
 
+                X1pre.next = nodeX3;
+                nodeX3.pre = X1pre;
+                X4next.pre = nodeX2;
+                nodeX2.next = X4next;
 
-//                System.out.println(nodeX1.value);
-//                System.out.println(nodeX2.value);
-//                System.out.println(nodeX3.value);
-//                System.out.println(nodeX4.value);
+                if (spacialFlag) {
+                    nodeX4.next = nodeX1;
+                    nodeX1.pre = nodeX4;
+                } else {
+                    nodeX4.next = X2next;
+                    X2next.pre = nodeX4;
+                    nodeX1.pre = X3pre;
+                    X3pre.next = nodeX1;
+                }
             }
-//            PrintLink(head);
+            PrintLink(head, tail, out);
         }
+        out.close();
     }
 
-    static public void PrintLink(Node head){
-        Node cur = head;//false
-        while(cur != null){
+    static public void PrintLink(Node head, Node tail, QWriter out) {
+        Node cur = head.next;//false
+        while (cur != tail) {
             System.out.print(cur.value + " ");
             cur = cur.next;
         }
