@@ -37,7 +37,8 @@ public class ProblemC{
                 while (true) {
                     if (tempCur.value == x1) {
                         nodeX1 = tempCur;
-                    } else if (tempCur.value == x2) {
+                    }
+                    if (tempCur.value == x2) {
                         nodeX2 = tempCur;
                         break;
                     }
@@ -52,7 +53,8 @@ public class ProblemC{
                 while (true) {
                     if (tempCur.value == x4) {
                         nodeX4 = tempCur;
-                    } else if (tempCur.value == x3) {
+                    }
+                    if (tempCur.value == x3) {
                         nodeX3 = tempCur;
                         break;
                     }
