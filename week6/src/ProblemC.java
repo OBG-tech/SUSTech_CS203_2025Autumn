@@ -1,5 +1,5 @@
 import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class ProblemC{
     public static void main(String[] args) {
@@ -15,6 +15,7 @@ public class ProblemC{
             Node tail = new Node((int) 2e9);
             head.next = tail;
             tail.pre = head;
+            Node[] AllNodes = new Node[m];
 
             for (int j = 0; j < m; j++) {
                 Node temp = new Node(in.nextInt());
@@ -22,48 +23,20 @@ public class ProblemC{
                 tail.pre.next = temp;
                 temp.next = tail;
                 tail.pre = temp;
+                AllNodes[j] = temp;
             }
+            AllNodes = Sort(AllNodes,0,AllNodes.length - 1);
 
             for (int j = 0; j < n; j++) {
                 int x1 = in.nextInt();
                 int x2 = in.nextInt();
                 int x3 = in.nextInt();
                 int x4 = in.nextInt();
-                Node tempCur = head.next;
-                Node nodeX1 = head;
-                Node nodeX2 = head;
-                Node nodeX3 = tail;
-                Node nodeX4 = tail;
-                while (true) {
-                    if (tempCur.value == x1) {
-                        nodeX1 = tempCur;
-                    }
-                    if (tempCur.value == x2) {
-                        nodeX2 = tempCur;
-                        break;
-                    }
-                    if(nodeX1.value == x2){
-                        nodeX2 = nodeX1;
-                        break;
-                    }
-                    tempCur = tempCur.next;
-                }
 
-                tempCur = tail.pre;
-                while (true) {
-                    if (tempCur.value == x4) {
-                        nodeX4 = tempCur;
-                    }
-                    if (tempCur.value == x3) {
-                        nodeX3 = tempCur;
-                        break;
-                    }
-                    if(nodeX4.value == x3) {
-                        nodeX3 = nodeX4;
-                        break;
-                    }
-                    tempCur = tempCur.pre;
-                }
+                Node nodeX1 = BinarySearch(AllNodes, x1);
+                Node nodeX2 = BinarySearch(AllNodes, x2);
+                Node nodeX3 = BinarySearch(AllNodes, x3);
+                Node nodeX4 = BinarySearch(AllNodes, x4);
 
                 boolean spacialFlag = false;
                 Node X1pre = nodeX1.pre;
@@ -99,6 +72,59 @@ public class ProblemC{
             cur = cur.next;
         }
         System.out.println();
+    }
+
+    static Node[] Sort(Node[] arr,int l, int r){
+        if(l >= r) return arr;
+
+        int mid = (l + r) / 2;
+        Sort(arr, l, mid);
+        Sort(arr, mid + 1, r);
+
+        return merge(arr, l, mid, r);
+    }
+
+
+    static Node[] merge(Node[]arr,int l, int mid,int r){
+        int n1 = mid - l + 1;
+        int n2 = r - mid;
+        Node[] left = new Node[n1];
+        Node[] right = new Node[n2];
+        for(int i = 0; i < n1; i++) left[i] = arr[l + i];
+        for(int j = 0; j < n2; j++) right[j] = arr[mid + 1 + j];
+
+        int i = 0, j = 0, k = l;
+
+        while(i < n1 && j < n2){
+            if(left[i].value <= right[j].value){
+                arr[k++] = left[i++];
+            }else{
+                arr[k++] = right[j++];
+            }
+        }
+        while(i < n1) arr[k++] = left[i++];
+        while(j < n2) arr[k++] = right[j++];
+
+        return arr;
+    }
+
+    public static Node BinarySearch(Node[] arr, int target) {
+        int low = 0;
+        int high = arr.length - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (target == arr[mid].value) {
+                return arr[mid];
+            }
+            if (target > arr[mid].value) {
+                low = mid + 1;
+            }
+            if (target < arr[mid].value) {
+                high = mid - 1;
+            }
+
+        }
+        return null;
     }
 }
 
