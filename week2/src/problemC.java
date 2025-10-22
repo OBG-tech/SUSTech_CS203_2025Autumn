@@ -9,124 +9,59 @@
 //        int N = in.nextInt();
 //        int[] arr1 = new int[N];
 //        int Q = in.nextInt();
-//        for(int i = 0; i < N; i++){
+//        for (int i = 0; i < N; i++) {
 //            arr1[i] = in.nextInt();
 //        }
-//        for(int i = 0; i < Q; i++){
+//
+//        int[] prefix = new int[N + 1];
+//        for (int i = 1; i <= N; i++) {
+//            prefix[i] = i;
+//        }
+//
+//        for (int i = 0; i < Q; i++) {
 //            int x = in.nextInt();
 //            int y = in.nextInt();
-//            Query query = new Query(x, y, arr1);
-//            int outprint = query.print();
-//            if(outprint <= 0){
+//
+//            int leftIndex = SearchRight(arr1, x);
+//            int rightIndex = SearchLeft(arr1, y);
+//
+//            int cnt = prefix[rightIndex] - prefix[leftIndex];
+//
+//            if (cnt <= 0) {
 //                out.println("NO");
 //            } else {
-//                out.println("YES " + outprint);
+//                out.println("YES " + cnt);
 //            }
 //        }
 //        out.close();
 //    }
-//}
 //
-//class Query{
-//    int left;
-//    int right;
-//    int[] arr;
-//    int rightIndex;
-//    int leftIndex;
-//    Query(int x, int y, int[] arr){
-//        this.left = x;
-//        this.right = y;
-//        this.arr = arr;
-//    }
-//
-//    public int print(){
-//        leftIndex = SearchLeft(left, arr);
-//        rightIndex = SearchRight(right, arr);
-//
-////        System.out.println(leftIndex);
-////        System.out.println(rightIndex);
-//
-//        return rightIndex - leftIndex - 1;
-//    }
-//
-//    public static int SearchLeft(int target, int[] arr){
+//    public static int SearchLeft(int[] arr, int target) {
 //        int l = 0;
-//        int r = arr.length - 1;
-//        while(l <= r){
-//            if(target < arr[l]){
-//                return l - 1;
-//            }
-//
-//            int mid = l + (r - l) / 2;
-//            if(arr[mid] == target){
-//                l = mid;
-//                break;
-//            }else if(arr[mid] < target){
+//        int r = arr.length;
+//        while (l < r) {
+//            int mid = (l + r) / 2;
+//            if (arr[mid] < target) {
 //                l = mid + 1;
-//            }else{
-//                r = mid - 1;
-//            }
-//        }
-//        if(target != arr[l]){
-//            l -= 1;
-//        }else {
-//            l = findMax(arr, l);
-//        }
-//        return l;
-//    }
-//
-//    public static int findMax(int[] arr, int l){
-//        if(l == arr.length - 1){
-//            return l;
-//        }
-//        if(arr[l + 1] != arr[l]){
-//            return l;
-//        } else {
-//            l++;
-//            l= findMax(arr, l);
-//        }
-//        return l;
-//    }
-//
-//    public static int SearchRight(int target, int[] arr){
-//        int l = 0;
-//        int r = arr.length - 1;
-//        while(l <= r){
-//            if (target > arr[r])
-//            {
-//                return r + 1;
-//            }
-//
-//            int mid = l + (r - l) / 2;
-//            if(arr[mid] == target){
+//            } else {
 //                r = mid;
-//                break;
-//            }else if(arr[mid] < target){
-//                l = mid + 1;
-//            }else{
-//                r = mid - 1;
 //            }
-//
 //        }
-//        if(target !=  arr[r]){
-//            r += 1;
-//        }else{
-//            r = findMin(arr, r);
-//        }
-//        return r;
+//        return l;
 //    }
 //
-//    public static int findMin(int[] arr, int r){
-//        if(r == 0){
-//            return 0;
+//    public static int SearchRight(int[] arr, int target) {
+//        int l = 0;
+//        int r = arr.length;
+//        while (l < r) {
+//            int mid = (l + r) / 2;
+//            if (arr[mid] <= target) {
+//                l = mid + 1;
+//            } else {
+//                r = mid;
+//            }
 //        }
-//        if(arr[r - 1] != arr[r]){
-//            return r;
-//        } else {
-//            r--;
-//            r = findMin(arr, r);
-//        }
-//        return r;
+//        return l;
 //    }
 //}
 //
