@@ -32,14 +32,11 @@ class ProblemE {
         }
 
         for (int i = 0; i < n - 1; i++) {
-            cur = BinarySearch(AllNodes, arr[i]);
-//            while(cur.flag){
-//                if(cur.next.value == arr[i]){
-//                    cur = cur.next;
-//                } else if (cur.pre.value == arr[i]) {
-//                    cur = cur.pre;
-//                }
-//            }
+            cur = AllNodes[SearchLeft(AllNodes, arr[i])];
+            while(cur.flag){
+                cur = cur.next;
+            }
+
             Node minNode = null;
             if (Math.abs(cur.value - cur.next.value) > Math.abs(cur.value - cur.pre.value)) {
                 minNode = cur.pre;
@@ -49,6 +46,7 @@ class ProblemE {
             output[i] = Math.abs(minNode.value - cur.value);
             cur.pre.next = cur.next;
             cur.next.pre = cur.pre;
+            cur.flag = true;
         }
 
         for (int i = 0; i < n - 1; i++) {
@@ -57,23 +55,18 @@ class ProblemE {
         out.close();
     }
 
-    public static Node BinarySearch(Node[] arr, int target) {
-        int low = 0;
-        int high = arr.length - 1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            if (target == arr[mid].value) {
-                return arr[mid];
+    public static int SearchLeft(Node[] arr, int target) {
+        int l = 0;
+        int r = arr.length;
+        while (l < r) {
+            int mid = (l + r) / 2;
+            if (arr[mid].value < target) {
+                l = mid + 1;
+            } else {
+                r = mid;
             }
-            if (target > arr[mid].value) {
-                low = mid + 1;
-            }
-            if (target < arr[mid].value) {
-                high = mid - 1;
-            }
-
         }
-        return null;
+        return l;
     }
 
     static int[] Sort(int[] arr) {
