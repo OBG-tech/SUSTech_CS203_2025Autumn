@@ -1,16 +1,111 @@
 import java.io.*;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 class ProblemE {
+    private static Node temp;
+
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
 
         int n = in.nextInt();
+        int[] arr = new int[n];
         for (int i = 0; i < n; i++) {
+            arr[i] = in.nextInt();
+        }
+        int init = arr[0];
+        int[] SortedArr = Sort(arr);
+        int[] output = new int[n-1];
 
+        Node head = new Node((int) -2e9);
+        Node tail = new Node((int) -2e9);
+        Node[] AllNodes = new Node[n];
+        Node cur = head;
+        head.next = tail;
+        tail.pre = head;
+        for (int j = 0; j < n; j++) {
+            Node temp = new Node(SortedArr[j]);
+            temp.pre = tail.pre;
+            tail.pre.next = temp;
+            temp.next = tail;
+            tail.pre = temp;
+            AllNodes[j] = temp;
         }
 
+        for(int i = 0; i < n - 1; i++){
+            cur = BinarySearch(AllNodes, arr[i]);
+            Node minNode = null;
+            if(Math.abs(cur.value - cur.next.value) > Math.abs(cur.value - cur.pre.value)){
+                minNode = cur.pre;
+            }else{
+                minNode = cur.next;
+            }
+            output[i] = Math.abs(minNode.value - cur.value);
+            minNode.pre.next = minNode.next;
+            minNode.next.pre = minNode.pre;
+        }
+
+        for(int i = 0; i < n-1; i++){
+            out.print(output[i] + " ");
+        }
+        out.close();
+    }
+
+    public static Node BinarySearch(Node[] arr, int target) {
+        int low = 0;
+        int high = arr.length - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (target == arr[mid].value) {
+                return arr[mid];
+            }
+            if (target > arr[mid].value) {
+                low = mid + 1;
+            }
+            if (target < arr[mid].value) {
+                high = mid - 1;
+            }
+
+        }
+        return null;
+    }
+
+    static int[] Sort(int[] arr) {
+        if (arr.length == 1) return arr;
+
+        int mid = arr.length / 2;
+        int[] left = Arrays.copyOfRange(arr, 0, mid);
+        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
+
+        return merge(Sort(left), Sort(right));
+    }
+
+    static int[] merge(int[] arr1, int[] arr2) {
+        int n = arr1.length;
+        int m = arr2.length;
+        int[] sortedArr = new int[n + m];
+        int j = 0;//arr1
+        int k = 0;//arr2
+        for (int i = 0; i < m + n; i++) {
+            if (j == n) {
+                sortedArr[i] = arr2[k];
+                k++;
+                continue;
+            } else if (k == m) {
+                sortedArr[i] = arr1[j];
+                j++;
+                continue;
+            }
+            if (arr1[j] > arr2[k]) {
+                sortedArr[i] = arr2[k];
+                k++;
+            } else {
+                sortedArr[i] = arr1[j];
+                j++;
+            }
+        }
+        return sortedArr;
     }
 }
 
