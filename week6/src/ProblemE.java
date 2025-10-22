@@ -12,7 +12,7 @@ class ProblemE {
         for (int i = 0; i < n; i++) {
             arr[i] = in.nextInt();
         }
-        int init = arr[0];
+
         int[] SortedArr = Sort(arr);
         int[] output = new int[n - 1];
 
@@ -33,13 +33,13 @@ class ProblemE {
 
         for (int i = 0; i < n - 1; i++) {
             cur = BinarySearch(AllNodes, arr[i]);
-            if(cur.flag){
-                if(cur.next.value == arr[i]){
-                    cur = cur.next;
-                } else if (cur.pre.value == arr[i]) {
-                    cur = cur.pre;
-                }
-            }
+//            while(cur.flag){
+//                if(cur.next.value == arr[i]){
+//                    cur = cur.next;
+//                } else if (cur.pre.value == arr[i]) {
+//                    cur = cur.pre;
+//                }
+//            }
             Node minNode = null;
             if (Math.abs(cur.value - cur.next.value) > Math.abs(cur.value - cur.pre.value)) {
                 minNode = cur.pre;
@@ -49,7 +49,6 @@ class ProblemE {
             output[i] = Math.abs(minNode.value - cur.value);
             cur.pre.next = cur.next;
             cur.next.pre = cur.pre;
-            cur.flag=true;
         }
 
         for (int i = 0; i < n - 1; i++) {
