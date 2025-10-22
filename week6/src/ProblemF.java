@@ -7,7 +7,7 @@ public class ProblemF {
         QWriter out = new QWriter();
 
         int T = in.nextInt();
-        for (int t = 0; t < T; t++) {//dan xiang lie biao
+        for (int t = 0; t < T; t++) {
             int n = in.nextInt();
             Node head = new Node((int) 2e9);
             Node tail = new Node((int) 2e9);
@@ -26,52 +26,41 @@ public class ProblemF {
 
             int index = 0;
             cur = head.next;
-            while (cur != tail) {
+
+            Node[] curDelet = new Node[n];
+            int delIndex = 0;
+
+            while (cur != tail) {// complexity O(n)
                 if (cur.value > cur.next.value) {
-                    if (!cur.tailFlag) {
-                        SpecNodes[index] = cur.pre;
-                        index++;
-                    }
-                    cur.pre.next = cur.next;
-                    cur.next.pre = cur.pre;
+                    curDelet[delIndex++] = cur;
                     cur.next.tailFlag = true;
                 } else if (cur.tailFlag) {
-                    cur.pre.next = cur.next;
-                    cur.next.pre = cur.pre;
-                    SpecNodes[index] = cur.next;
-                    index++;
+                    curDelet[delIndex++] = cur;
                 }
                 cur = cur.next;
             }
-            index = 0;
-            int count;
-            do {
-                count = 0;
-                index = 0;
-                Node[] tempSpecNodes = new Node[n];
-                while(SpecNodes[index] != null){
-                    if(SpecNodes[index].next == null){
-                        break;
-                    }
-                    cur = SpecNodes[index];
-                    if (cur.value > cur.next.value) {
-                        if (!cur.tailFlag) {
-                            tempSpecNodes[count] = cur.pre;
-                            count++;
+
+            while (delIndex > 0) {
+                int nextIndex = 0;
+                Node[] nextDelet = new Node[n];
+                for (int i = 0; i < n; i++) {
+                    cur = curDelet[i];
+                    if (cur == null || cur == head || cur == tail) continue;
+
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
+
+                    if(cur.pre.value > cur.next.value && cur.pre != head && cur.next != tail) {
+                        if (!cur.pre.tailFlag) {
+                            nextDelet[nextIndex++] = cur.pre;
+                            nextDelet[nextIndex++] = cur.next;
                         }
-                        cur.pre.next = cur.next;
-                        cur.next.pre = cur.pre;
-                        cur.next.tailFlag = true;
-                    } else if (cur.tailFlag) {
-                        cur.pre.next = cur.next;
-                        cur.next.pre = cur.pre;
-                        tempSpecNodes[count] = cur.next;
-                        count++;
                     }
-                    index++;
                 }
-                SpecNodes = tempSpecNodes;
-            } while (count != 0);
+
+                curDelet = nextDelet;
+                delIndex = nextIndex;
+            }
 
             PrintNode(head, tail, out);
         }
