@@ -14,7 +14,8 @@ public class ProblemF {
             head.next = tail;
             tail.pre = head;
             Node cur = tail;
-            Node SpecNodes[] = new Node[n];
+
+            Node[][] SepcNodes = new Node[n][2];//0:left 1:right
 
             for (int i = 0; i < n; i++) {
                 Node temp = new Node(in.nextInt());
@@ -27,39 +28,36 @@ public class ProblemF {
             int index = 0;
             cur = head.next;
 
-            Node[] curDelet = new Node[n];
-            int delIndex = 0;
-
-            while (cur != tail) {// complexity O(n)
-                if (cur.value > cur.next.value) {
-                    curDelet[delIndex++] = cur;
+            for(int i = 0; i < n - 1; i++){
+                if(cur.value > cur.next.value){
+                    if(!cur.tailFlag){
+                        SepcNodes[index][0] = cur.pre;
+                    }
                     cur.next.tailFlag = true;
-                } else if (cur.tailFlag) {
-                    curDelet[delIndex++] = cur;
+                }else if(cur.tailFlag){
+                    SepcNodes[index++][1] = cur.next;
                 }
                 cur = cur.next;
             }
 
-            while (delIndex > 0) {
-                int nextIndex = 0;
-                Node[] nextDelet = new Node[n];
-                for (int i = 0; i < n; i++) {
-                    cur = curDelet[i];
-                    if (cur == null || cur == head || cur == tail) continue;
+            while(index > 0){
+                int count = 0;
+                Node[][] tempSepcNodes = new Node[n][2];//0:left 1:right
+                for(int i = 0; i < index; i++){
+                    Node left = SepcNodes[i][0];
+                    Node right = SepcNodes[i][1];
 
-                    cur.pre.next = cur.next;
-                    cur.next.pre = cur.pre;
+                    left.next = right;
+                    right.pre = left;
 
-                    if(cur.pre.value > cur.next.value && cur.pre != head && cur.next != tail) {
-                        if (!cur.pre.tailFlag) {
-                            nextDelet[nextIndex++] = cur.pre;
-                            nextDelet[nextIndex++] = cur.next;
-                        }
+                    if(left.value > right.value){
+                        tempSepcNodes[count][0] = left.pre;
+                        tempSepcNodes[count][1] = right.next;
+                        count++;
                     }
                 }
-
-                curDelet = nextDelet;
-                delIndex = nextIndex;
+                index = count;
+                SepcNodes = tempSepcNodes;
             }
 
             PrintNode(head, tail, out);
