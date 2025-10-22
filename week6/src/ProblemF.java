@@ -9,7 +9,7 @@ public class ProblemF {
         int T = in.nextInt();
         for (int t = 0; t < T; t++) {
             int n = in.nextInt();
-            Node head = new Node((int) 2e9);
+            Node head = new Node((int) -2e9);
             Node tail = new Node((int) 2e9);
             head.next = tail;
             tail.pre = head;
@@ -28,29 +28,34 @@ public class ProblemF {
             int index = 0;
             cur = head.next;
 
-            for(int i = 0; i < n - 1; i++){
-                if(cur.value > cur.next.value){
-                    if(!cur.tailFlag){
+            for (int i = 0; i < n; i++) {
+                if (cur.value > cur.next.value) {
+                    if (!cur.tailFlag) {
                         SepcNodes[index][0] = cur.pre;
                     }
                     cur.next.tailFlag = true;
-                }else if(cur.tailFlag){
+                } else if (cur.tailFlag) {
                     SepcNodes[index++][1] = cur.next;
                 }
                 cur = cur.next;
             }
 
-            while(index > 0){
+            Node[][] tempSepcNodes = new Node[n][2];
+            while (index > 0) {
                 int count = 0;
-                Node[][] tempSepcNodes = new Node[n][2];//0:left 1:right
-                for(int i = 0; i < index; i++){
+                for (int i = 0; i < index; i++) {
                     Node left = SepcNodes[i][0];
                     Node right = SepcNodes[i][1];
 
+                    if(left.pre.tailFlag){
+                        left = SepcNodes[i - 1][0];
+                    }
                     left.next = right;
                     right.pre = left;
 
-                    if(left.value > right.value){
+                    if (left.value > right.value) {
+                        left.tailFlag = true;
+                        right.tailFlag = true;
                         tempSepcNodes[count][0] = left.pre;
                         tempSepcNodes[count][1] = right.next;
                         count++;
@@ -59,6 +64,26 @@ public class ProblemF {
                 index = count;
                 SepcNodes = tempSepcNodes;
             }
+
+//            while (index > 0) {
+//                int count = 0;
+//                Node[][] tempSepcNodes = new Node[n][2];//0:left 1:right
+//                for (int i = 0; i < index; i++) {
+//                    Node left = SepcNodes[i][0];
+//                    Node right = SepcNodes[i][1];
+//
+//                    left.next = right;
+//                    right.pre = left;
+//
+//                    if (left.value > right.value) {
+//                        tempSepcNodes[count][0] = left.pre;
+//                        tempSepcNodes[count][1] = right.next;
+//                        count++;
+//                    }
+//                }
+//                index = count;
+//                SepcNodes = tempSepcNodes;
+//            }
 
             PrintNode(head, tail, out);
         }
