@@ -44,12 +44,15 @@ public class ProblemF {
                 cur = cur.next;
             }
             index = 0;
-            int count = 0;
+            int count;
             do {
                 count = 0;
                 index = 0;
                 Node[] tempSpecNodes = new Node[n];
                 while(SpecNodes[index] != null){
+                    if(SpecNodes[index].next == null){
+                        break;
+                    }
                     cur = SpecNodes[index];
                     if (cur.value > cur.next.value) {
                         if (!cur.tailFlag) {
@@ -70,17 +73,18 @@ public class ProblemF {
                 SpecNodes = tempSpecNodes;
             } while (count != 0);
 
-            PrintNode(head, tail);
+            PrintNode(head, tail, out);
         }
         out.close();
     }
 
-    static void PrintNode(Node head, Node tail) {
-        Node cur = head;
-        while (cur != null) {
-            System.out.print(cur.value + " ");
+    static void PrintNode(Node head, Node tail, QWriter out) {
+        Node cur = head.next;
+        while (cur != tail) {
+            out.print(cur.value + " ");
             cur = cur.next;
         }
+        out.println("");
     }
 }
 
