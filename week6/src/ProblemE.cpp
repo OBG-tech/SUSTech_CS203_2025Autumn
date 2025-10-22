@@ -91,7 +91,6 @@ int main(){
     Node* tail = new Node();
     tail->Setvalue((int) -2e9);
     vector<Node*> AllNodes;
-    Node* cur = head;
     head->next = tail;
     tail->pre = head;
     for (int j = 0; j < n; j++) {
@@ -105,8 +104,8 @@ int main(){
     }
 
     for (int i = 0; i < n - 1; i++) {
-        int* index;
-        cur = BinarySearch(AllNodes, arr[i], index);
+        int index;
+        Node* cur = BinarySearch(AllNodes, arr[i], &index);
         Node* minNode = nullptr;
         if (abs(cur->Getvalue() - cur->next->Getvalue()) > abs(cur->Getvalue() - cur->pre->Getvalue())) {
             minNode = cur->pre;
@@ -117,7 +116,8 @@ int main(){
         cur->pre->next = cur->next;
         cur->next->pre = cur->pre;
 
-        AllNodes.erase(AllNodes.begin() + *index);
+        AllNodes.erase(AllNodes.begin() + index);
+        delete cur;
     }
 
     for(int i = 0; i < n-1; i++){
