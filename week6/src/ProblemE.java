@@ -3,8 +3,6 @@ import java.util.Arrays;
 import java.util.StringTokenizer;
 
 class ProblemE {
-    private static Node temp;
-
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
@@ -16,7 +14,7 @@ class ProblemE {
         }
         int init = arr[0];
         int[] SortedArr = Sort(arr);
-        int[] output = new int[n-1];
+        int[] output = new int[n - 1];
 
         Node head = new Node((int) -2e9);
         Node tail = new Node((int) -2e9);
@@ -33,20 +31,28 @@ class ProblemE {
             AllNodes[j] = temp;
         }
 
-        for(int i = 0; i < n - 1; i++){
+        for (int i = 0; i < n - 1; i++) {
             cur = BinarySearch(AllNodes, arr[i]);
+            if(cur.flag){
+                if(cur.next.value == arr[i]){
+                    cur = cur.next;
+                } else if (cur.pre.value == arr[i]) {
+                    cur = cur.pre;
+                }
+            }
             Node minNode = null;
-            if(Math.abs(cur.value - cur.next.value) > Math.abs(cur.value - cur.pre.value)){
+            if (Math.abs(cur.value - cur.next.value) > Math.abs(cur.value - cur.pre.value)) {
                 minNode = cur.pre;
-            }else{
+            } else {
                 minNode = cur.next;
             }
             output[i] = Math.abs(minNode.value - cur.value);
-            minNode.pre.next = minNode.next;
-            minNode.next.pre = minNode.pre;
+            cur.pre.next = cur.next;
+            cur.next.pre = cur.pre;
+            cur.flag=true;
         }
 
-        for(int i = 0; i < n-1; i++){
+        for (int i = 0; i < n - 1; i++) {
             out.print(output[i] + " ");
         }
         out.close();
@@ -113,9 +119,11 @@ class Node {
     int value;
     Node pre;
     Node next;
+    boolean flag;
 
     public Node(int value) {
         this.value = value;
+        flag = false;
     }
 }
 
