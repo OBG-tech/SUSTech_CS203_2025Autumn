@@ -1,10 +1,11 @@
 import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class ProblemF {
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
+//        Random in = new Random();
 
         int T = in.nextInt();
         for (int t = 0; t < T; t++) {
@@ -47,7 +48,7 @@ public class ProblemF {
                     Node left = SepcNodes[i][0];
                     Node right = SepcNodes[i][1];
 
-                    if(left.pre.tailFlag){
+                    if(left.tailFlag){
                         left = SepcNodes[i - 1][0];
                     }
                     left.next = right;
