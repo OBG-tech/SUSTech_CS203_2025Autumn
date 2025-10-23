@@ -10,6 +10,7 @@ public class ProblemF {
         int T = in.nextInt();
         for (int t = 0; t < T; t++) {
             int n = in.nextInt();
+//            System.out.println(n);
             Node head = new Node((int) -2e9);
             Node tail = new Node((int) 2e9);
             head.next = tail;
@@ -17,6 +18,7 @@ public class ProblemF {
             Node cur = tail;
 
             Node[][] SepcNodes = new Node[n][2];//0:left 1:right
+            Node[] compareNodes = new Node[n];
 
             for (int i = 0; i < n; i++) {
                 Node temp = new Node(in.nextInt());
@@ -27,65 +29,89 @@ public class ProblemF {
             }
 
             int index = 0;
+            int count = 0;
             cur = head.next;
 
             for (int i = 0; i < n; i++) {
                 if (cur.value > cur.next.value) {
                     if (!cur.tailFlag) {
-                        SepcNodes[index][0] = cur.pre;
+                        SepcNodes[index][0] = cur;
                     }
                     cur.next.tailFlag = true;
                 } else if (cur.tailFlag) {
-                    SepcNodes[index++][1] = cur.next;
+                    SepcNodes[index++][1] = cur;
                 }
                 cur = cur.next;
             }
+            for (int i = 0; i < index; i++) {
+                Node left = SepcNodes[i][0];
+                Node right = SepcNodes[i][1];
+                boolean isRightEmpty = false;
+                boolean isLeftEmpty = false;
+                if(i + 1 < index && right.next == SepcNodes[i + 1][0]){
+                    isRightEmpty = true;
+                }
+                if(i > 0 && left.next == SepcNodes[i - 1][0]){
+                    isLeftEmpty = true;
+                }
 
-            Node[][] tempSepcNodes = new Node[n][2];
-            while (index > 0) {
-                int count = 0;
-                for (int i = 0; i < index; i++) {
+                left.pre.next = right.next;
+                right.next.pre = left.pre;
+
+                if (!left.pre.isPicked && !isLeftEmpty) {
+                    compareNodes[count++] = left.pre;
+                    left.pre.isPicked = true;
+                }
+                if(!right.next.isPicked && !isRightEmpty && right.next != tail){
+                    compareNodes[count++] = right.next;
+                    right.next.isPicked = true;
+                }
+            }
+
+            index = count;
+            while(index > 0){
+                count = 0;
+                for(int i = 0; i < index; i++){
+                    cur = compareNodes[i];
+                    if (cur.value > cur.next.value) {
+                        if (!cur.tailFlag) {
+                            SepcNodes[count][0] = cur;
+                        }
+                        cur.next.tailFlag = true;
+                    } else if (cur.tailFlag) {
+                        SepcNodes[count++][1] = cur;
+                    }
+                }
+
+                for (int i = 0; i < count; i++) {
                     Node left = SepcNodes[i][0];
                     Node right = SepcNodes[i][1];
-
-                    if(left.tailFlag){
-                        left = SepcNodes[i - 1][0];
+                    boolean isRightEmpty = false;
+                    boolean isLeftEmpty = false;
+                    if(i + 1 < count && right.next == SepcNodes[i + 1][0]){
+                        isRightEmpty = true;
                     }
-                    left.next = right;
-                    right.pre = left;
+                    if(i > 0 && left.next == SepcNodes[i - 1][0]){
+                        isLeftEmpty = true;
+                    }
 
-                    if (left.value > right.value) {
-                        left.tailFlag = true;
-                        right.tailFlag = true;
-                        tempSepcNodes[count][0] = left.pre;
-                        tempSepcNodes[count][1] = right.next;
-                        count++;
+                    left.pre.next = right.next;
+                    right.next.pre = left.pre;
+
+                    if (!left.pre.isPicked && !isLeftEmpty) {
+                        compareNodes[count++] = left.pre;
+                        left.pre.isPicked = true;
+                    }
+                    if(!right.next.isPicked && !isRightEmpty && right.next != tail){
+                        compareNodes[count++] = right.next;
+                        right.next.isPicked = true;
                     }
                 }
                 index = count;
-                SepcNodes = tempSepcNodes;
             }
 
-//            while (index > 0) {
-//                int count = 0;
-//                Node[][] tempSepcNodes = new Node[n][2];//0:left 1:right
-//                for (int i = 0; i < index; i++) {
-//                    Node left = SepcNodes[i][0];
-//                    Node right = SepcNodes[i][1];
-//
-//                    left.next = right;
-//                    right.pre = left;
-//
-//                    if (left.value > right.value) {
-//                        tempSepcNodes[count][0] = left.pre;
-//                        tempSepcNodes[count][1] = right.next;
-//                        count++;
-//                    }
-//                }
-//                index = count;
-//                SepcNodes = tempSepcNodes;
-//            }
 
+//            PrintArr(compareNodes);
             PrintNode(head, tail, out);
         }
         out.close();
@@ -94,10 +120,19 @@ public class ProblemF {
     static void PrintNode(Node head, Node tail, QWriter out) {
         Node cur = head.next;
         while (cur != tail) {
-            out.print(cur.value + " ");
+            System.out.print(cur.value + " ");
             cur = cur.next;
         }
-        out.println("");
+        System.out.println("");
+    }
+
+    static void PrintArr(Node[] arr){
+        for(Node node : arr){
+            if(node != null){
+                System.out.print(node.value + " ");
+            }
+        }
+        System.out.println();
     }
 }
 
@@ -106,10 +141,12 @@ class Node {
     Node pre;
     Node next;
     boolean tailFlag;
+    boolean isPicked;
 
     public Node(int value) {
         this.value = value;
         tailFlag = false;
+        isPicked = false;
     }
 }
 
