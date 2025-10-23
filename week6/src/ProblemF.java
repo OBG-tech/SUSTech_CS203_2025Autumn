@@ -68,8 +68,11 @@ public class ProblemF {
                     right.next.isPicked = true;
                 }
             }
-
-            index = count;
+//            PrintNode(head, tail, out);
+            index = count;//12 34 52 23 62 63 51 55 53 53 57
+            for(int i = 0; i < index; i++){
+                compareNodes[i].isPicked = false;
+            }
             while(index > 0){
                 count = 0;
                 for(int i = 0; i < index; i++){
@@ -108,8 +111,11 @@ public class ProblemF {
                         compareNodes[index++] = right.next;
                         right.next.isPicked = true;
                     }
+//                    PrintNode(head, tail, out);
                 }
-//                index = count;
+                for(int i = 0; i < index; i++){
+                    compareNodes[i].isPicked = false;
+                }
             }
 
 
