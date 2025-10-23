@@ -27,6 +27,7 @@ public class ProblemF {
                 temp.next = cur;
                 cur.pre = temp;
             }
+//            PrintNode(head, tail, out);
 
             int index = 0;
             int count = 0;
@@ -83,6 +84,7 @@ public class ProblemF {
                     }
                 }
 
+                index = 0;
                 for (int i = 0; i < count; i++) {
                     Node left = SepcNodes[i][0];
                     Node right = SepcNodes[i][1];
@@ -99,15 +101,15 @@ public class ProblemF {
                     right.next.pre = left.pre;
 
                     if (!left.pre.isPicked && !isLeftEmpty) {
-                        compareNodes[count++] = left.pre;
+                        compareNodes[index++] = left.pre;
                         left.pre.isPicked = true;
                     }
                     if(!right.next.isPicked && !isRightEmpty && right.next != tail){
-                        compareNodes[count++] = right.next;
+                        compareNodes[index++] = right.next;
                         right.next.isPicked = true;
                     }
                 }
-                index = count;
+//                index = count;
             }
 
 
