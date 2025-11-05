@@ -3,21 +3,21 @@ import java.util.*;
 
 public class ProblemF {
     public static void main(String[] args) {
-//        QReader in = new QReader();
+        QReader in = new QReader();
         QWriter out = new QWriter();
-        Random in = new Random();
+//        Random in = new Random();
 
-        int k = in.nextInt(100000);
-        int n = in.nextInt(100000)+1;
+        int k = in.nextInt();
+        int n = in.nextInt();
         int[] arr = new int[n];
         for (int i = 0; i < n; i++) {
-            arr[i] = in.nextInt(100000);
+            arr[i] = in.nextInt();
         }
 
-        int[] minList = new int[300000001];
+        int[] minList = new int[3000001];
         int maxFront = 0;
         int maxRear = 0;
-        int[] maxList = new int[300000001];
+        int[] maxList = new int[3000001];
         int minFront = 0;
         int minRear = 0;
         int[] length = new int[n];
