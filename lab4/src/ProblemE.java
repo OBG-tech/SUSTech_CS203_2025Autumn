@@ -1,18 +1,26 @@
 import java.io.*;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class ProblemE {
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
         Node[] AllNodes = new Node[2000001];
-
+//        Random in = new Random();
+//        int l = in.nextInt(100000);
+//        int[] arr = new int[l+1];
+//        for(int i = 0; i < l; i++){
+//            arr[i] = in.nextInt(1000000000);
+//        }
+//        arr[l] = -1;
+//        int r = 0;
 
         int t = in.nextInt();
         int count = 0;
         int a1 = 0;
         while (a1 != -1) {
             a1 = in.nextInt();
+//            a1 = arr[r++];
             Node temp = new Node(a1, count);
             AllNodes[count++] = temp;
         }
@@ -24,48 +32,50 @@ public class ProblemE {
         Node tail = AllNodes[length - 1];
         head.next = tail;
         tail.pre = head;
-        Node cur = tail;
+        Node cur;
 
         //first time
         for (; count < t; count++) {
-            if (AllNodes[count].value <= tail.pre.value) {
-                AllNodes[count].pre = cur.pre;
-                cur.pre.next = AllNodes[count];
-                AllNodes[count].next = cur;
-                cur.pre = AllNodes[count];
-            } else {
-                cur.pre.pre.next = AllNodes[count];
-                cur.pre = AllNodes[count];
+            while (AllNodes[count].value > tail.pre.value) {//
+                cur = tail.pre;
+                cur.pre.next = cur.next;
+                cur.next.pre = cur.pre;
             }
+            AllNodes[count].pre = tail.pre;
+            tail.pre.next = AllNodes[count];
+            AllNodes[count].next = tail;
+            tail.pre = AllNodes[count];
         }
         maxs[0] = head.next.value;
 
         for (int i = 1; i < length - t; i++) {
-            if(AllNodes[count].index - head.next.index >= t){
+            if (AllNodes[count].index - head.next.index >= t) {
                 head.next.next.pre = head;
                 head.next = head.next.next;
             }
-            if (AllNodes[count].value <= tail.pre.value) {
-                AllNodes[count].pre = cur.pre;
-                cur.pre.next = AllNodes[count];
-                AllNodes[count].next = cur;
-                cur.pre = AllNodes[count];
-            } else {
-                cur.pre.pre.next = AllNodes[count];//可以是null
-                cur.pre = AllNodes[count];
+            while (AllNodes[count].value > tail.pre.value) {//
+                cur = tail.pre;
+                cur.pre.next = cur.next;
+                cur.next.pre = cur.pre;
             }
+            AllNodes[count].pre = tail.pre;
+            tail.pre.next = AllNodes[count];
+            AllNodes[count].next = tail;
+            tail.pre = AllNodes[count];
             maxs[i] = head.next.value;
             count++;
-        }
-        for (int i = 0; i < length - t; i++) {
-            out.print(maxs[i] + " ");
+//            PrintNode(head, tail);
         }
 
-//        PrintNode(head, tail, out);
+        int result = maxs[0];
+        for (int i = 1; i < length - t; i++) {
+            result ^= maxs[i];
+        }
+        out.println(result);
         out.close();
     }
 
-    static void PrintNode(Node head, Node tail, QWriter out) {
+    static void PrintNode(Node head, Node tail) {
         Node cur = head.next;
         while (cur != tail) {
             System.out.print(cur.value + " ");
