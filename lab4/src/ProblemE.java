@@ -1,52 +1,70 @@
 import java.io.*;
-import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class ProblemE {
     public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
-        int[] a = new int[2000001];
+        Node[] AllNodes = new Node[2000001];
+
 
         int t = in.nextInt();
-        int index = 0;
+        int count = 0;
         int a1 = 0;
         while (a1 != -1) {
             a1 = in.nextInt();
-            a[index++] = a1;
+            Node temp = new Node(a1, count);
+            AllNodes[count++] = temp;
         }
-        a[index - 1] = 0;
-        index--;
-        int[] SortedArr = new int[t];
-        int[] maxs = new int[index - t + 1];
+        int length = count;
+        count = 0;
+        int[] maxs = new int[length - t];//store max number
 
-        for (int i = 0; i < t; i++) {
-            SortedArr[i] = a[i];
-        }
-        SortedArr = Sort(SortedArr);
-        Node head = new Node((int) -2e9);
-        Node tail = new Node((int) -2e9);
-        Node cur = head;
+        Node head = new Node((int) 2e9, -1);
+        Node tail = AllNodes[length - 1];
         head.next = tail;
         tail.pre = head;
-        for (int j = 0; j < t; j++) {
-            Node temp = new Node(SortedArr[j]);
-            temp.pre = tail.pre;
-            tail.pre.next = temp;
-            temp.next = tail;
-            tail.pre = temp;
-        }
-        maxs[0] = tail.pre.value;
+        Node cur = tail;
 
-        int rear = t+1;//not include
-        int front = 1;//include
-        for(int i = 0; i < index - t; i++){
-            Node temp = new Node(a[rear - 1]);//todo:无法快速定位目标节点
-
+        //first time
+        for (; count < t; count++) {
+            if (AllNodes[count].value <= tail.pre.value) {
+                AllNodes[count].pre = cur.pre;
+                cur.pre.next = AllNodes[count];
+                AllNodes[count].next = cur;
+                cur.pre = AllNodes[count];
+            } else {
+                cur.pre.pre.next = AllNodes[count];
+                cur.pre = AllNodes[count];
+            }
         }
-        PrintNode(head, tail, out);
+        maxs[0] = head.next.value;
+
+        for (int i = 1; i < length - t; i++) {
+            if(AllNodes[count].index - head.next.index >= t){
+                head.next.next.pre = head;
+                head.next = head.next.next;
+            }
+            if (AllNodes[count].value <= tail.pre.value) {
+                AllNodes[count].pre = cur.pre;
+                cur.pre.next = AllNodes[count];
+                AllNodes[count].next = cur;
+                cur.pre = AllNodes[count];
+            } else {
+                cur.pre.pre.next = AllNodes[count];//可以是null
+                cur.pre = AllNodes[count];
+            }
+            maxs[i] = head.next.value;
+            count++;
+        }
+        for (int i = 0; i < length - t; i++) {
+            out.print(maxs[i] + " ");
+        }
+
+//        PrintNode(head, tail, out);
         out.close();
     }
+
     static void PrintNode(Node head, Node tail, QWriter out) {
         Node cur = head.next;
         while (cur != tail) {
@@ -55,85 +73,17 @@ public class ProblemE {
         }
         System.out.println("");
     }
-
-    static int[] Sort(int[] arr) {
-        if (arr.length == 1) return arr;
-
-        int mid = arr.length / 2;
-        int[] left = Arrays.copyOfRange(arr, 0, mid);
-        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
-
-        return merge(Sort(left), Sort(right));
-    }
-
-    static int[] merge(int[] arr1, int[] arr2) {
-        int n = arr1.length;
-        int m = arr2.length;
-        int[] sortedArr = new int[n + m];
-        int j = 0;//arr1
-        int k = 0;//arr2
-        for (int i = 0; i < m + n; i++) {
-            if (j == n) {
-                sortedArr[i] = arr2[k];
-                k++;
-                continue;
-            } else if (k == m) {
-                sortedArr[i] = arr1[j];
-                j++;
-                continue;
-            }
-            if (arr1[j] > arr2[k]) {
-                sortedArr[i] = arr2[k];
-                k++;
-            } else {
-                sortedArr[i] = arr1[j];
-                j++;
-            }
-        }
-        return sortedArr;
-    }
-
-    public static int SearchLeft(Node[] arr, int target) {
-        int l = 0;
-        int r = arr.length;
-        while (l < r) {
-            int mid = (l + r) / 2;
-            if (arr[mid].value < target) {
-                l = mid + 1;
-            } else {
-                r = mid;
-            }
-        }
-        return l;
-    }
-
-    public static Node BinarySearch(Node[] arr, int target) {
-        int low = 0;
-        int high = arr.length - 1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            if (target == arr[mid].value) {
-                return arr[mid];
-            }
-            if (target > arr[mid].value) {
-                low = mid + 1;
-            }
-            if (target < arr[mid].value) {
-                high = mid - 1;
-            }
-
-        }
-        return null;
-    }
 }
 
 class Node {
     int value;
+    int index;
     Node pre;
     Node next;
 
-    public Node(int value) {
+    public Node(int value, int index) {
         this.value = value;
+        this.index = index;
     }
 }
 
