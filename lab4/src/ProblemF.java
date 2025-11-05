@@ -23,9 +23,35 @@ public class ProblemF {
         minTail.pre = minHead;
         Node cur;
         Node temp;
+        int[] length = new int[n];
+        int count = 1;
 
-        for (int i = 0; i < n; i++) {
+        temp = new Node(arr[0], 0);
+        temp.pre = maxTail.pre;
+        maxTail.pre.next = temp;
+        temp.next = maxTail;
+        maxTail.pre = temp;
+        temp.pre = minTail.pre;
+        minTail.pre.next = temp;
+        temp.next = minTail;
+        minTail.pre = temp;
 
+        for (int i = 1; i < n; i++) {
+            while ((Math.abs(arr[i] - maxHead.next.value) > k && maxHead.next != maxTail)
+                    || (Math.abs(arr[i] - minHead.next.value) > k && minHead.next != minTail)) {
+                if (Math.abs(arr[i] - maxHead.next.value) > k) {
+                    cur = maxHead.next;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
+                }
+                if (Math.abs(arr[i] - minHead.next.value) > k) {
+                    cur = minHead.next;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
+                }
+                count--;
+            }
+            count++;
 
             while (arr[i] > maxTail.pre.value) {//delete smaller ones
                 cur = maxTail.pre;
@@ -52,11 +78,13 @@ public class ProblemF {
             temp.next = minTail;
             minTail.pre = temp;
             PrintNode(minHead, minTail);
-
+            length[i] = count;
+            System.out.println(length[i]);
             System.out.println();
         }
     }
-    static void PrintNode (Node head, Node tail){
+
+    static void PrintNode(Node head, Node tail) {
         Node cur = head.next;
         while (cur != tail) {
             System.out.print(cur.value + " ");
