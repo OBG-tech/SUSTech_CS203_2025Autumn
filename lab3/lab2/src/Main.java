@@ -1,0 +1,108 @@
+import java.io.*;
+import java.util.StringTokenizer;
+
+public class Main{
+    public static void main(String[] args) {
+        QReader in = new QReader();
+        QWriter out = new QWriter();
+
+        int n = in.nextInt();
+        int HightNum = in.nextInt();
+        int StrengthNum = in.nextInt();
+        long[][] planets = new long[n][2];
+        long StrengthSum = 0;
+        for (int i = 0; i < n; i++) {
+            planets[i][0] = in.nextInt();
+            planets[i][1] = in.nextInt();
+        }
+
+        if (StrengthNum == 0) {
+            for (int i = 0; i < n; i++) {
+                StrengthSum += planets[i][1];
+            }
+            out.println(StrengthSum);
+            out.close();
+            return;
+        }
+
+        long[][] chaMax = new long[n][2];
+        long[] Max = new long[2];
+        long many2 = pow(HightNum);
+        long[][] cha = new long[n][2];
+
+        for (int i = 0; i < n; i++) {
+            chaMax[i][0] = planets[i][0] * many2 - planets[i][1];
+            chaMax[i][1] = i;
+            cha[i][0] = planets[i][1] - planets[i][0];
+            cha[i][1] = i;
+        }
+
+        Max = chaMax[0];
+        for (int i = 0; i < n; i++) {
+            if (Max[0] < chaMax[i][0]) {
+                Max = chaMax[i];
+            }
+        }
+
+        if (planets[(int) Max[1]][1] < planets[(int) Max[1]][0] * many2) {
+            planets[(int) Max[1]][1] = planets[(int) Max[1]][0] * many2;
+            planets[(int) Max[1]][0] = 0;
+            StrengthNum--;
+            cha[(int) Max[1]][0] = Integer.MAX_VALUE;
+        }
+
+        long[][] SortedCha = Sort(cha, 0, cha.length - 1);
+        for (int i = 0; i < StrengthNum && i < n - 1; i++) {
+            if (planets[(int) SortedCha[i][1]][0] > planets[(int) SortedCha[i][1]][1]) {
+                planets[(int) SortedCha[i][1]][1] = planets[(int) SortedCha[i][1]][0];
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            StrengthSum += planets[i][1];
+        }
+        out.println(StrengthSum);
+        out.close();
+    }
+
+    static long[][] Sort(long[][] arr, int l, int r) {
+        if (l >= r) return arr;
+
+        int mid = (l + r) / 2;
+        Sort(arr, l, mid);
+        Sort(arr, mid + 1, r);
+
+        return merge(arr, l, mid, r);
+    }
+
+
+    static long[][] merge(long[][] arr, int l, int mid, int r) {
+        int n1 = mid - l + 1;
+        int n2 = r - mid;
+        long[][] left = new long[n1][2];
+        long[][] right = new long[n2][2];
+        for (int i = 0; i < n1; i++) left[i] = arr[l + i];
+        for (int j = 0; j < n2; j++) right[j] = arr[mid + 1 + j];
+
+        int i = 0, j = 0, k = l;
+
+        while (i < n1 && j < n2) {
+            if (left[i][0] <= right[j][0]) {
+                arr[k++] = left[i++];
+            } else {
+                arr[k++] = right[j++];
+            }
+        }
+        while (i < n1) arr[k++] = left[i++];
+        while (j < n2) arr[k++] = right[j++];
+
+        return arr;
+    }
+    static long pow(int a){
+        long res=1;
+        for(int i=0;i<a;i++){
+            res*=2;
+        }
+        return res;
+    }
+}
