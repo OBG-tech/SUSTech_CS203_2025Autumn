@@ -1,5 +1,5 @@
 import java.io.*;
-import java.util.*;
+import java.util.StringTokenizer;
 
 public class ProblemF {
     public static void main(String[] args) {
@@ -14,62 +14,118 @@ public class ProblemF {
             arr[i] = in.nextInt();
         }
 
-        int[] minList = new int[3000001];
-        int maxFront = 0;
-        int maxRear = 0;
-        int[] maxList = new int[3000001];
-        int minFront = 0;
-        int minRear = 0;
+        //initialize linklist
+        Node maxHead = new Node((int) 2e9, -1);
+        Node maxTail = new Node((int) -2e9, (int) 2e9);
+        maxHead.next = maxTail;
+        maxTail.pre = maxHead;
+        Node minHead = new Node((int) -2e9, -1);
+        Node minTail = new Node((int) 2e9, (int) 2e9);
+        minHead.next = minTail;
+        minTail.pre = minHead;
+        Node temp;
+        Node cur;
         int[] length = new int[n];
-        int count = 1;
-        //first
-        minList[minRear++] = arr[0];
-        maxList[maxRear++] = arr[0];
+        int Left = 0;
+        int Right = 0;
+        boolean flag = true;
 
-        for (int i = 1; i < n; i++) {
-            while ((Math.abs(arr[i] - minList[minFront]) > k && minRear != minFront)
-                    || (Math.abs(arr[i] - maxList[maxFront]) > k && maxRear != maxFront)) {
-                boolean flag1 = false;
-                boolean flag2 = false;
-                if (Math.abs(arr[i] - minList[minFront]) > k) {
-                    minFront++;
-                    count--;
-                    flag1 = true;
+        //first element
+        temp = new Node(arr[Right], Right);
+        temp.pre = maxTail.pre;
+        maxTail.pre.next = temp;
+        temp.next = maxTail;
+        maxTail.pre = temp;
+
+        temp = new Node(arr[Right], Right);
+        temp.pre = minTail.pre;
+        minTail.pre.next = temp;
+        temp.next = minTail;
+        minTail.pre = temp;
+        Right++;
+
+        while (Right < n) {
+            //add to stack
+            if (flag) {
+                while (arr[Right] > maxTail.pre.value) {//delete smaller ones
+                    cur = maxTail.pre;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
                 }
-                if (Math.abs(arr[i] - maxList[maxFront]) > k) {
-                    maxFront++;
-                    count--;
-                    flag2 = true;
+                //add
+                temp = new Node(arr[Right], Right);
+                temp.pre = maxTail.pre;
+                maxTail.pre.next = temp;
+                temp.next = maxTail;
+                maxTail.pre = temp;
+//                PrintNode(maxHead,maxTail);
+
+                while (arr[Right] < minTail.pre.value) {//delete bigger ones
+                    cur = minTail.pre;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
                 }
-                if (flag1 && flag2 && minList[minFront - 1] == maxList[maxFront - 1]) {
-                    count++;
+                //add
+                temp = new Node(arr[Right], Right);
+                temp.pre = minTail.pre;
+                minTail.pre.next = temp;
+                temp.next = minTail;
+                minTail.pre = temp;
+//                PrintNode(minHead,minTail);
+            }
+
+            if (maxHead.next.value - minHead.next.value <= k) {
+                length[Right] = Right - Left + 1;
+                Right++;
+                flag = true;
+            } else {
+                Left++;
+                while (maxHead.next.index < Left) {
+                    cur = maxHead.next;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
                 }
+                while (minHead.next.index < Left) {
+                    cur = minHead.next;
+                    cur.pre.next = cur.next;
+                    cur.next.pre = cur.pre;
+                }
+                flag = false;
             }
-            count++;
-
-            //update minList
-            while (minRear != minFront && minList[minRear - 1] > arr[i]) {
-                minList[--minRear] = 0;
-            }
-            minList[minRear++] = arr[i];
-
-            while (maxRear != maxFront && maxList[maxRear - 1] < arr[i]) {
-                maxList[--maxRear] = 0;
-            }
-            maxList[maxRear++] = arr[i];
-
-            length[i] = count;
         }
-        int max = 0;
-        for(int i = 0; i < n; i++){
-            if(length[i] > max){
+
+        int max = length[0];
+        for (int i = 0; i < n; i++) {
+            if (max < length[i]) {
                 max = length[i];
             }
         }
         out.println(max);
         out.close();
     }
+
+    static void PrintNode(Node head, Node tail) {
+        Node cur = head.next;
+        while (cur != tail) {
+            System.out.print(cur.value + " ");
+            cur = cur.next;
+        }
+        System.out.println("");
+    }
 }
+
+class Node {
+    int value;
+    int index;
+    Node next;
+    Node pre;
+
+    public Node(int value, int index) {
+        this.value = value;
+        this.index = index;
+    }
+}
+
 
 class QReader {
     private BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
