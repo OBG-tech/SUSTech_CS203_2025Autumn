@@ -23,7 +23,7 @@ class Main{
     public static void main(String[] args) {
         int a = 'b';
         System.out.println(a);
-        String patternStr = "abcdefghjiklmnopqrstuvwxyz";
+        String patternStr = "failedf";
         System.out.println(Arrays.toString(kmpNext(patternStr)));
     }
 
