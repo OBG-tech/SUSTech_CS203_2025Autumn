@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Random;
 
 /*FSA:
 自动匹配算法
@@ -21,10 +22,109 @@ curj
  */
 class Main{
     public static void main(String[] args) {
-        int a = 'b';
+        int a = '9';
         System.out.println(a);
-        String patternStr = "abcdefghjiklmnopqrstuvwxyz";
+        String patternStr = "failedf";
         System.out.println(Arrays.toString(kmpNext(patternStr)));
+        String S1 = "B.Tang";
+        String S2 = "B.Tarjan";
+        char[] arr1 = S1.toCharArray();
+        char[] arr2 = S2.toCharArray();
+//        System.out.println(CheckSucs(arr1,arr2,3));
+        long b = Long.MAX_VALUE + 2;
+        System.out.println(b);
+    }
+
+
+    static boolean CheckSucs(char[] S1, char[] S2, long subLen) {
+        int radix = 139;
+        int length1 = S1.length;
+        int length2 = S2.length;
+        long[] hashMap = new long[length1 - (int) subLen + 1];
+        long preHash = 0;
+        long hash = 0;
+        for (int i = 0; i < subLen; i++) {
+            preHash += (long) (S1[i] * Math.pow(radix, subLen - 1 - i));
+            hashMap[0] = preHash;
+        }
+        for (int i = 1; i < length1 - subLen; i++) {
+            hash = (hashMap[i - 1] - S1[i - 1] * (long) Math.pow(radix, subLen - 1)) * radix + S1[(int) (i + subLen - 1)];
+            hashMap[i] = hash;
+        }
+
+        long[] SortedHash = Sort(hashMap);
+        preHash = 0;
+        for (int i = 0; i < subLen; i++) {
+            preHash += (long) (S2[i] * Math.pow(radix, subLen - 1 - i));
+            int result = BinarySearch(SortedHash, preHash);
+            if (result != -1) {
+                return true;
+            }
+        }
+        for (int i = 1; i < length2 - subLen; i++) {
+            preHash = (preHash - S2[i - 1] * (long) Math.pow(radix, subLen - 1)) * radix + S2[(int) (i + subLen - 1)];
+            int result = BinarySearch(SortedHash, preHash);
+            if (result != -1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static int BinarySearch(long[] arr, long target) {
+        int low = 0;
+        int high = arr.length - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (target == arr[mid]) {
+                return mid;
+            }
+            if (target > arr[mid]) {
+                low = mid + 1;
+            }
+            if (target < arr[mid]) {
+                high = mid - 1;
+            }
+
+        }
+        return -1;
+    }
+
+    static long[] Sort(long[] arr) {
+        if (arr.length == 1) return arr;
+
+        int mid = arr.length / 2;
+        long[] left = Arrays.copyOfRange(arr, 0, mid);
+        long[] right = Arrays.copyOfRange(arr, mid, arr.length);
+
+        return merge(Sort(left), Sort(right));
+    }
+
+    static long[] merge(long[] arr1, long[] arr2) {
+        int n = arr1.length;
+        int m = arr2.length;
+        long[] sortedArr = new long[n + m];
+        int j = 0;//arr1
+        int k = 0;//arr2
+        for (int i = 0; i < m + n; i++) {
+            if (j == n) {
+                sortedArr[i] = arr2[k];
+                k++;
+                continue;
+            } else if (k == m) {
+                sortedArr[i] = arr1[j];
+                j++;
+                continue;
+            }
+            if (arr1[j] > arr2[k]) {
+                sortedArr[i] = arr2[k];
+                k++;
+            } else {
+                sortedArr[i] = arr1[j];
+                j++;
+            }
+        }
+        return sortedArr;
     }
 
     public static int[] kmpNext(String patternStr) {
@@ -121,3 +221,4 @@ class Main{
         return next;
     }
 }
+
