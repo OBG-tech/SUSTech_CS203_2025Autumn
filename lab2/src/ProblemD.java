@@ -20,14 +20,14 @@
 //
 //    static int[] Sort(int[] arr){
 //        if(arr.length == 1) return arr;
-//
+
 //        int mid = arr.length / 2;
 //        int[] left = Arrays.copyOfRange(arr, 0, mid);
 //        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
-//
+
 //        return merge(Sort(left), Sort(right));
 //    }
-//
+
 //    static int[] merge(int[] arr1, int[] arr2){
 //        int n = arr1.length;
 //        int m = arr2.length;
@@ -54,6 +54,6 @@
 //        }
 //        return sortedArr;
 //    }
-//}
+// }
 //
 //
