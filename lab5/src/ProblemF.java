@@ -22,10 +22,28 @@ public class ProblemF {
         for(int i = s.length; i < s.length*2;i++){
             spliceText[i] = cipherS[i - s.length];
         }
-        int[] next = getNext(spliceText);
 
-        out.print(s.length - next[next.length-1]);// n/2
+        PrintChar(spliceText);
+
+        int[] next = getNext(spliceText);
+        for(int i = 0; i < next.length; i++){
+            System.out.print(next[i] + " ");
+        }
+        System.out.println();
+        int index = next.length-1;
+        while(next[index] > s.length/2){
+            index = next[index]-1;
+        }
+
+        out.print(s.length - next[index]);// n/2
         out.close();
+    }
+
+    static void PrintChar(char[] arr){
+        for(int i = 0; i < arr.length; i++){
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
     }
 
     static int[] getNext(char[] arr){
