@@ -2,7 +2,7 @@ import java.io.*;
 import java.util.StringTokenizer;
 
 public class ProblemF {
-    static void main(String[] args) {
+    public static void main(String[] args) {
         QReader in = new QReader();
         QWriter out = new QWriter();
 
