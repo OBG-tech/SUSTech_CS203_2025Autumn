@@ -1,7 +1,5 @@
 //import java.io.*;
-//import java.util.Arrays;
-//import java.util.Random;
-//import java.util.StringTokenizer;
+//import java.util.*;
 //
 //public class ProblemE {
 //    public static void main(String[] args) {
@@ -11,8 +9,8 @@
 //
 //        String S1 = in.nextLine();
 //        String S2 = in.nextLine();
-////        String S1 = getRandomString(rand.nextInt(100000) + 1);
-////        String S2 = getRandomString(rand.nextInt(100000) + 1);
+////        String S1 = getRandomString(rand.nextInt(100) + 1);
+////        String S2 = getRandomString(rand.nextInt(100) + 1);
 //        char[] arr1;
 //        char[] arr2;
 //        if (S1.length() > S2.length()) {
@@ -29,20 +27,16 @@
 //        int left = 0;
 //        int right = arr2.length;
 //
-//        while (left <= right) {
-//            int mid = (left + right) / 2;
-//            if (left == right) {
-//                out.println(mid);
-//                break;
-//            } else if (CheckSucs(arr1, arr2, mid)) {
-//                left = mid + 1;
-////                out.println(left + " " + mid + " " + right);
+//        while (left < right) {
+//            int mid = (left + right + 1) / 2;
+////            out.println(left + " " + mid + " " + right);
+//            if (CheckSucs(arr1, arr2, mid)) {
+//                left = mid;
 //            } else {
 //                right = mid - 1;
-////                out.println(left + " " + mid + " " + right);
 //            }
 //        }
-////        out.println(0);
+//        out.println(left);
 //        out.close();
 //    }
 //
@@ -52,29 +46,27 @@
 //        int length2 = S2.length;
 ////        System.out.println(S1.length + " " + S2.length + " " + subLen);
 //        long[] hashMap = new long[length1 - (int) subLen + 1];
-//        long preHash = 0;
-//        long hash = 0;
+//        long[] pow = powCache(radix, subLen-1);
 //        for (int i = 0; i < subLen; i++) {
-//            preHash += (S1[i] * pow(radix, subLen - 1 - i));
-//            hashMap[0] = preHash;
+//            hashMap[0] += (S1[i] * pow[(int)subLen - 1 - i]);
 //        }
 //        for (int i = 1; i < length1 - subLen; i++) {
-//            hash = (hashMap[i - 1] - S1[i - 1] * pow(radix, subLen - 1)) * radix + S1[(int) (i + subLen - 1)];
-//            hashMap[i] = hash;
+//            hashMap[i] = (hashMap[i - 1] - S1[i - 1] * pow[(int)subLen - 1]) * radix + S1[(int) (i + subLen - 1)];
 //        }
 //
 //        long[] SortedHash = Sort(hashMap);
-//        preHash = 0;
+//        long preHash = 0;
+//        int result;
 //        for (int i = 0; i < subLen; i++) {
-//            preHash += (S2[i] * pow(radix, subLen - 1 - i));
-//            int result = BinarySearch(SortedHash, preHash);
+//            preHash += (S2[i] * pow[(int)subLen - 1 - i]);
+//            result = BinarySearch(SortedHash, preHash);
 //            if (result != -1) {
 //                return true;
 //            }
 //        }
 //        for (int i = 1; i < length2 - subLen; i++) {
-//            preHash = (preHash - S2[i - 1] * pow(radix, subLen - 1)) * radix + S2[(int) (i + subLen - 1)];
-//            int result = BinarySearch(SortedHash, preHash);
+//            preHash = (preHash - S2[i - 1] * pow[(int)subLen - 1]) * radix + S2[(int) (i + subLen - 1)];
+//            result = BinarySearch(SortedHash, preHash);
 //            if (result != -1) {
 //                return true;
 //            }
@@ -101,12 +93,13 @@
 //        return -1;
 //    }
 //
-//    static long pow(long a, long b){
-//        long rel = 1;
-//        for(int i = 0; i < b; i++){
-//            rel *= a;
+//    static long[] powCache(long a, long b){
+//        long[] powCache = new long[(int) (b + 1)];
+//        powCache[0] = 1;
+//        for (int i = 1; i <= b; i++) {
+//            powCache[i] = powCache[i - 1] * a;
 //        }
-//        return rel;
+//        return powCache;
 //    }
 //
 //    static long[] Sort(long[] arr) {
