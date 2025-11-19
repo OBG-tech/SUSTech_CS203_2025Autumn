@@ -39,11 +39,12 @@
 //                    father.children.get(j).length = father.length + father.path.get(j);
 //                }
 //            }
-//            if (father.length == num && father.children.size() == 1) {
-//                count++;
-//            }
+////            if (father.length == num && father.children.size() == 1) {
+////                count++;
+////            }
+//            out.print(father.length + " ");
 //        }
-//        out.print(count);
+////        out.print(count);
 //        out.close();
 //    }
 //}
@@ -54,7 +55,7 @@
 //    ArrayList<Integer> path = new ArrayList<>();
 //    int length = 0;
 //}
-
+//
 //class QReader {
 //    private BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
 //    private StringTokenizer tokenizer = new StringTokenizer("");

@@ -6,6 +6,6 @@ public class Main {
     public static void main(String[] args) {
         int[] arr = {1,2,3,4,5};
         int[] arr1 = Arrays.copyOfRange(arr,0,0);
-        System.out.println(arr1.length);
+        System.out.println(Arrays.toString(arr1));
     }
 }
