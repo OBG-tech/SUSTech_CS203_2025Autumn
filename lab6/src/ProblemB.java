@@ -39,7 +39,7 @@ public class ProblemB {
                     father.children.get(j).length = father.length + father.path.get(j);
                 }
             }
-            if (father.length == num) {
+            if (father.length == num && father.children.size() == 1) {
                 count++;
             }
         }
