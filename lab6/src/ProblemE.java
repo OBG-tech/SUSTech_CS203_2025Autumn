@@ -61,7 +61,7 @@ public class ProblemE {
                 if (father.isGiant) maxs[index++] = father.length;
             }
 //            System.out.println(Arrays.toString(maxs));
-            maxs = Sort(maxs);
+
             int max = 0;
             for (int i = 0; i < index; i++) {
                 if (maxs[i] != 0) {
@@ -81,8 +81,9 @@ public class ProblemE {
                 max = AllMax[i];
             }
         }
+//        System.out.println(Arrays.toString(AllMax));
 
-        out.println(max);
+        out.print(max);
         out.close();
     }
 
