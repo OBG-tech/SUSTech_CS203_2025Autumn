@@ -37,46 +37,57 @@ public class ProblemE {
                 a[v - 1].isGiant = true;
             }
         }
-
-        int[] maxs = new int[m];
-        Node[] queue = new Node[n];
-        int right = 1;
-        int left = 0;
+        int[] AllMax = new int[a[0].children.size()];
         a[0].isVisited = true;
-        queue[0] = a[0];
-        int index = 0;
-        Node father;
-        for (int i = 1; i <= n; i++) {
-            father = queue[left++];
-            for (int j = 0; j < father.children.size(); j++) {
-                if (!father.children.get(j).isVisited) {
-                    queue[right++] = father.children.get(j);
-                    father.children.get(j).isVisited = true;
-                    father.children.get(j).length = father.length + 1;
+
+        for (int k = 0; k < AllMax.length; k++) {
+            int[] maxs = new int[m];
+            Node[] queue = new Node[n];
+            int right = 1;
+            int left = 0;
+            a[0].children.get(k).isVisited = true;
+            queue[0] = a[0].children.get(k);
+            int index = 0;
+            Node father;
+            while (left < right) {
+                father = queue[left++];
+                for (int j = 0; j < father.children.size(); j++) {
+                    if (!father.children.get(j).isVisited) {
+                        queue[right++] = father.children.get(j);
+                        father.children.get(j).isVisited = true;
+                        father.children.get(j).length = father.length + 1;
+                    }
+                }
+                if (father.isGiant) maxs[index++] = father.length;
+            }
+//            System.out.println(Arrays.toString(maxs));
+            maxs = Sort(maxs);
+            int max = 0;
+            for (int i = 0; i < index; i++) {
+                if (maxs[i] != 0) {
+                    if (maxs[i] <= max) {
+                        max = max + 1;
+                    } else {
+                        max = maxs[i];
+                    }
                 }
             }
-            if(father.isGiant) maxs[index++] = father.length;
+            AllMax[k] = max + 1;
         }
 
-//        System.out.println(Arrays.toString(maxs));
-        maxs = Sort(maxs);
-
-        int max = 1;
-        for(int i = 0; i < maxs.length; i++) {
-            if(maxs[i] > 1){
-                if(maxs[i] <= max){
-                    max = max+1;
-                }else{
-                    max = maxs[i];
-                }
+        int max = 0;
+        for (int i = 0; i < AllMax.length; i++) {
+            if (max < AllMax[i]) {
+                max = AllMax[i];
             }
         }
+
         out.println(max);
         out.close();
     }
 
-        static int[] Sort(int[] arr){
-        if(arr.length == 1) return arr;
+    static int[] Sort(int[] arr) {
+        if (arr.length == 1) return arr;
 
         int mid = arr.length / 2;
         int[] left = Arrays.copyOfRange(arr, 0, mid);
@@ -85,26 +96,26 @@ public class ProblemE {
         return merge(Sort(left), Sort(right));
     }
 
-    static int[] merge(int[] arr1, int[] arr2){
+    static int[] merge(int[] arr1, int[] arr2) {
         int n = arr1.length;
         int m = arr2.length;
         int[] sortedArr = new int[n + m];
         int j = 0;//arr1
         int k = 0;//arr2
-        for(int i = 0; i < m + n; i++) {
-            if(j == n){
+        for (int i = 0; i < m + n; i++) {
+            if (j == n) {
                 sortedArr[i] = arr2[k];
                 k++;
                 continue;
-            }else if(k == m){
+            } else if (k == m) {
                 sortedArr[i] = arr1[j];
                 j++;
                 continue;
             }
-            if(arr1[j] > arr2[k]){
+            if (arr1[j] > arr2[k]) {
                 sortedArr[i] = arr2[k];
                 k++;
-            }else{
+            } else {
                 sortedArr[i] = arr1[j];
                 j++;
             }
