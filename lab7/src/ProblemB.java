@@ -11,30 +11,30 @@
 //
 //        int n = in.nextInt();
 //        int[] heap =  new int[n+1];
-//        int size = 0;
+//        int[] size = new int[1];
 //
 //        for(int i = 1; i <= n; i++){
-//            heap[++size] = in.nextInt();
-//            int cur = size;
-//            int count = 0;
-//            while (cur > 1) {
-//                if(heap[cur]>heap[cur/2]){
-//                    int temp = heap[cur];
-//                    heap[cur] = heap[cur/2];
-//                    heap[cur/2] = temp;
-//                    cur = cur/2;
-//                    count++;
-//                }else{
-//                    break;
-//                }
-//            }
-//            System.out.print(count + " ");
+//            insert(heap, size, in.nextInt());
 //        }
 //    }
 //
-////    static void insert(int[] heap, int size, int value) {
-////
-////    }
+//    static void insert(int[] heap, int[] size, int value) {
+//        heap[++size[0]] = value;
+//        int cur = size[0];
+//        int count = 0;
+//        while (cur > 1) {
+//            if(heap[cur]>heap[cur/2]){
+//                int temp = heap[cur];
+//                heap[cur] = heap[cur/2];
+//                heap[cur/2] = temp;
+//                cur = cur/2;
+//                count++;
+//            }else{
+//                break;
+//            }
+//        }
+//        System.out.print(count + " ");
+//    }
 //}
 //
 //class QReader {
