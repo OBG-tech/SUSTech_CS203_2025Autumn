@@ -19,24 +19,20 @@ public class ProblemE {
             arr1[i] = in.nextInt();
             arr2[i] = in.nextInt();
         }
-
         int m = in.nextInt();
-        int[] giants = new int[m];
-        for (int i = 0; i < m; i++) {
-            giants[i] = in.nextInt();
-        }
-        giants = Sort(giants);
-
         for (int i = 0; i < n - 1; i++) {
             int u = arr1[i];
             int v = arr2[i];
             a[u - 1].children.add(a[v - 1]);
             a[v - 1].children.add(a[u - 1]);
             a[v - 1].value = v;
-            if (BinarySearch(giants, v) != -1) {
-                a[v - 1].isGiant = true;
-            }
         }
+
+        for (int i = 0; i < m; i++) {
+            int giant = in.nextInt();
+            a[giant - 1].isGiant = true;
+        }
+
         int[] AllMax = new int[a[0].children.size()];
         a[0].isVisited = true;
 
@@ -85,62 +81,6 @@ public class ProblemE {
 
         out.print(max);
         out.close();
-    }
-
-    static int[] Sort(int[] arr) {
-        if (arr.length == 1) return arr;
-
-        int mid = arr.length / 2;
-        int[] left = Arrays.copyOfRange(arr, 0, mid);
-        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
-
-        return merge(Sort(left), Sort(right));
-    }
-
-    static int[] merge(int[] arr1, int[] arr2) {
-        int n = arr1.length;
-        int m = arr2.length;
-        int[] sortedArr = new int[n + m];
-        int j = 0;//arr1
-        int k = 0;//arr2
-        for (int i = 0; i < m + n; i++) {
-            if (j == n) {
-                sortedArr[i] = arr2[k];
-                k++;
-                continue;
-            } else if (k == m) {
-                sortedArr[i] = arr1[j];
-                j++;
-                continue;
-            }
-            if (arr1[j] > arr2[k]) {
-                sortedArr[i] = arr2[k];
-                k++;
-            } else {
-                sortedArr[i] = arr1[j];
-                j++;
-            }
-        }
-        return sortedArr;
-    }
-
-    public static int BinarySearch(int[] arr, int target) {
-        int low = 0;
-        int high = arr.length - 1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            if (target == arr[mid]) {
-                return mid;
-            }
-            if (target > arr[mid]) {
-                low = mid + 1;
-            }
-            if (target < arr[mid]) {
-                high = mid - 1;
-            }
-
-        }
-        return -1;
     }
 }
 
