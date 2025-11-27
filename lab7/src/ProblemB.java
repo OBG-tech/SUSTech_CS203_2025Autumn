@@ -18,7 +18,7 @@
 //        }
 //    }
 //
-//    static void insert(int[] heap, int[] size, int value) {
+//    static void insert(int[] heap, int[] size, int value) { //大顶堆
 //        heap[++size[0]] = value;
 //        int cur = size[0];
 //        int count = 0;
