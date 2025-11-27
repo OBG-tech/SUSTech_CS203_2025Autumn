@@ -13,7 +13,7 @@ public class ProblemC {
         int n = in.nextInt();
         int k = in.nextInt();
 
-        long[] heap = new long[2 * k + 1];
+        Node[] heap = new Node[2 * m + 1];
         int[] size = new int[1];
         size[0] = 0;
 
@@ -29,42 +29,35 @@ public class ProblemC {
         B = Sort(B);
 
         long[] result = new long[k];
-        int indexA = 0;
-        int indexB = 0;
-        Insert(heap, size, (long) A[indexA] * B[indexB]);
-        for (int i = 0; i < k; i++) {
-            if (indexA + 1 >= A.length) {
-                if (indexB + 1 < B.length) Insert(heap, size, (long) A[indexA] * B[++indexB]);
-            } else if (indexB + 1 >= B.length) {
-                if (indexA + 1 < A.length) Insert(heap, size, (long) B[indexB] * A[++indexA]);
-            } else {
-                long re1 = (long) A[indexA + 1] * B[indexB];
-                long re2 = (long) A[indexA] * B[indexB + 1];
-                Insert(heap, size, re1);
-                Insert(heap, size, re2);
-
-                if (re1 < re2) {
-                    indexA++;
-                } else if (re1 > re2) {
-                    indexB++;
-                }
-            }
-            result[i] = Delete(heap, size);
+        for (int i = 0; i < m; i++) {
+            Node temp = new Node((long) A[i] * B[0], i, 0);
+            Insert(heap, size, temp);
         }
+        for (int i = 0; i < k; i++) {
+            Node small = Delete(heap, size);
+            result[i] = small.value;
+
+            int indexA = small.indexA;
+            int indexB = small.indexB;
+
+            if (indexB + 1 < B.length) {
+                Node temp = new Node((long) A[indexA] * B[indexB + 1], indexA, indexB + 1);
+                Insert(heap, size, temp);
+            }
+        }
+
         for (int i = 0; i < k; i++) {
             out.print(result[i] + " ");
         }
         out.close();
     }
 
-    static void Insert(long[] heap, int[] size, long value) {
+    static void Insert(Node[] heap, int[] size, Node value) {
         heap[++size[0]] = value;
         int cur = size[0];
         while (cur > 1) {
-            if (heap[cur] < heap[cur / 2]) {
-                long temp = heap[cur];
-                heap[cur] = heap[cur / 2];
-                heap[cur / 2] = temp;
+            if (heap[cur].value < heap[cur / 2].value) {
+                swap(heap, cur, cur / 2);
                 cur = cur / 2;
             } else {
                 break;
@@ -72,34 +65,34 @@ public class ProblemC {
         }
     }
 
-    static long Delete(long[] heap, int[] size){
-        long root = heap[1];
-        heap[1] = heap[size[0]];
-        heap[size[0]] = 0;
+    static Node Delete(Node[] heap, int[] size) {
+        Node root = new Node(heap[1].value,  heap[1].indexA, heap[1].indexB);
+        heap[1].SetNode(heap[size[0]].value, heap[size[0]].indexA, heap[size[0]].indexB);
+        heap[size[0]].SetNode(0,0,0);
         size[0]--;
 
         //down
         int cur = 1;
-        while(2*cur < size[0] && (heap[cur] > heap[2*cur] || heap[cur] > heap[2*cur+1])){
-            if(heap[2*cur] <= heap[2*cur+1]){
-                swap(heap, cur, 2*cur);
-                cur = cur*2;
-            }else if(heap[2*cur] > heap[2*cur+1]){
-                swap(heap, cur, 2*cur+1);
-                cur = cur*2+1;
+        while (2 * cur < size[0] && (heap[cur].value > heap[2 * cur].value || heap[cur].value > heap[2 * cur + 1].value)) {
+            if (heap[2 * cur].value <= heap[2 * cur + 1].value) {
+                swap(heap, cur, 2 * cur);
+                cur = cur * 2;
+            } else if (heap[2 * cur].value > heap[2 * cur + 1].value) {
+                swap(heap, cur, 2 * cur + 1);
+                cur = cur * 2 + 1;
             }
         }
-        if(2*cur == size[0] && heap[cur] > heap[2*cur]){
-            swap(heap, cur, 2*cur);
-            cur = cur*2;
+        if (2 * cur == size[0] && heap[cur].value > heap[2 * cur].value) {
+            swap(heap, cur, 2 * cur);
+            cur = cur * 2;
         }
         return root;
     }
 
-    static void swap(long[] heap, int a, int b) {
-        long temp = heap[a];
-        heap[a] = heap[b];
-        heap[b] = temp;
+    static void swap(Node[] heap, int a, int b) {
+        Node temp = new Node(heap[a].value, heap[a].indexA, heap[a].indexB);
+        heap[a].SetNode(heap[b].value, heap[b].indexA, heap[b].indexB);
+        heap[b].SetNode(temp.value, temp.indexA, temp.indexB);
     }
 
     static int[] Sort(int[] arr) {
@@ -137,6 +130,24 @@ public class ProblemC {
             }
         }
         return sortedArr;
+    }
+}
+
+class Node {
+    long value;
+    int indexA;
+    int indexB;
+
+    Node(long value, int indexA, int indexB) {
+        this.value = value;
+        this.indexA = indexA;
+        this.indexB = indexB;
+    }
+
+    void SetNode(long value,  int indexA, int indexB) {
+        this.value = value;
+        this.indexA = indexA;
+        this.indexB = indexB;
     }
 }
 
