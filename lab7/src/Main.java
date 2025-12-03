@@ -47,17 +47,22 @@ public class Main {
         return root;
     }
 
-    static void Insert(Node[] heap, int[] size, Node value) {
+    static void Insert(long[] heap, int[] size, int value) { //大顶堆
         heap[++size[0]] = value;
         int cur = size[0];
+        int count = 0;
         while (cur > 1) {
-            if (heap[cur].value < heap[cur / 2].value) {
-                swap(heap, cur, cur / 2);
-                cur = cur / 2;
-            } else {
+            if(heap[cur]>heap[cur/2]){
+                long temp = heap[cur];
+                heap[cur] = heap[cur/2];
+                heap[cur/2] = temp;
+                cur = cur/2;
+                count++;
+            }else{
                 break;
             }
         }
+        System.out.print(count + " ");
     }
 
     static void swap(long[] heap, int a, int b) {
