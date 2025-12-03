@@ -38,12 +38,14 @@ class Node {
     int value;
     int bf;
     int size;
+    int count;
     Node father;
     Node left;
     Node right;
 
     public Node(int value) {
         this.value = value;
+        this.count = 1;
         this.size = 1;
         this.father = null;
         this.left = null;
@@ -68,12 +70,13 @@ class AVL {
 
         int leftSize = size(node.left);
 
-        if (leftSize + 1 == k)
-            return node;
-        else if (leftSize >= k)
+        if (k <= leftSize) {
             return kthSmallest(node.left, k);
-        else
-            return kthSmallest(node.right, k - leftSize - 1);
+        } else if (k <= leftSize + node.count) {
+            return node;
+        } else {
+            return kthSmallest(node.right, k - leftSize - node.count);
+        }
     }
 
     public Node find(int value) {
@@ -91,7 +94,7 @@ class AVL {
     }
 
     private void UpdateSize(Node node) {
-        node.size = 1 + size(node.left) + size(node.right);
+        node.size = node.count + size(node.left) + size(node.right);
     }
 
     private void UpdateSizeUpwards(Node node) {
@@ -108,6 +111,11 @@ class AVL {
     public void Delete(int value) {
         Node cur = find(value);
         if (cur == null) {
+            return;
+        }
+        if (cur.count > 1) {
+            cur.count--;
+            UpdateSizeUpwards(cur);
             return;
         }
         Node father = cur.father;
@@ -174,6 +182,7 @@ class AVL {
             Node curr = mostleft.left;
 
             cur.value = mostleft.value;
+            cur.count = mostleft.count;
             father = mostleft.father;
 
             UpdateBF(father, mostleft);
@@ -254,7 +263,6 @@ class AVL {
             root = new Node(value);
             return;
         }
-        //insert
         Node cur = root;
         Node father = null;
         while (cur != null) {
@@ -267,10 +275,13 @@ class AVL {
                 cur = cur.right;
                 isLeft = false;
             } else {
+                cur.count++;
+                UpdateSizeUpwards(cur);
                 return;
             }
         }
         cur = new Node(value);
+        Node inserted = cur;
         if (isLeft) {
             father.left = cur;
         } else {
@@ -278,7 +289,6 @@ class AVL {
         }
         cur.father = father;
 
-        //update bf
         while (father != null) {
             if (cur == father.left) {
                 father.bf--;
@@ -301,8 +311,10 @@ class AVL {
                 } else if (father.bf == 2 && cur.bf == -1) {
                     RotateRL(father);
                 }
+                break;
             }
         }
+        UpdateSizeUpwards(inserted);
     }
 
     private void RotateR(Node DisB) {
