@@ -1,0 +1,276 @@
+//暴力二叉搜索树
+
+import java.io.*;
+import java.util.StringTokenizer;
+
+public class ProblemE {
+    public static void main(String[] args) {
+        AVL avl = new AVL();
+        avl.Insert(10);
+        avl.Insert(20);
+        avl.Insert(30);
+        avl.Insert(40);
+        avl.Insert(50);
+        System.out.println(avl.getRoot().value);
+    }
+}
+
+class Node {
+    int value;
+    int bf;
+    Node father;
+    Node left;
+    Node right;
+
+    public Node(int value) {
+        this.value = value;
+        this.father = null;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+class AVL {
+    private Node root;
+
+    public Node getRoot(){return root;}
+
+    public void Insert(int value) {
+        boolean isLeft = false;
+        if (root == null) {
+            root = new Node(value);
+            return;
+        }
+        //insert
+        Node cur = root;
+        Node pre = root;
+        Node father = null;
+        while (cur != null) {
+            if (value < cur.value) {
+                father = cur;
+                cur = cur.left;
+                isLeft = true;
+            } else if (value > cur.value) {
+                father = cur;
+                cur = cur.right;
+                isLeft = false;
+            } else {
+                return;
+            }
+        }
+        cur = new Node(value);
+        if (isLeft) {
+            father.left = cur;
+        } else {
+            father.right = cur;
+        }
+        cur.father = father;
+
+        //update bf
+        while (father != null) {
+            if (cur == father.left) {
+                father.bf--;
+            } else {
+                father.bf++;
+            }
+
+            if (father.bf == 0) {
+                break;
+            } else if (father.bf == -1 || father.bf == 1) {
+                cur = father;
+                father = father.father;
+            } else if (father.bf == -2 || father.bf == 2) {
+                if (father.bf == 2 && cur.bf == 1) {
+                    RotateL(father);
+                }else if(father.bf == -2 && cur.bf == -1){
+                    RotateR(father);
+                }else if(father.bf == -2 && cur.bf == 1){
+                    RotateLR(father);
+                }else if(father.bf == 2 && cur.bf == -1){
+                    RotateRL(father);
+                }else{
+                    return;
+                }
+            }else{
+                return;
+            }
+        }
+    }
+
+    public void RotateR(Node DisB) {
+        Node root = DisB.father;
+        Node NodeL = DisB.left;
+        Node NodeY = NodeL.right;
+        boolean isLeft = (DisB == root.left);
+
+        if (NodeY != null) {
+            NodeY.father = DisB;
+        }
+        DisB.left = NodeY;
+
+        NodeL.right = DisB;
+        DisB.father = NodeL;
+        if (root == null) {
+            this.root = NodeL;
+            NodeL.father = null;
+        } else {
+            if (isLeft) {
+                root.left = NodeL;
+            } else {
+                root.right = NodeL;
+            }
+            NodeL.father = root;
+        }
+        NodeL.right = DisB;
+
+        NodeL.bf = 0;
+        DisB.bf = 0;
+    }
+
+    public void RotateL(Node DisB) {
+        Node root = DisB.father;
+        Node NodeR = DisB.right;
+        Node NodeY = NodeR.left;
+
+        if (NodeY != null) {
+            NodeY.father = DisB;
+        }
+        DisB.right = NodeY;
+
+        NodeR.left = DisB;
+        DisB.father = NodeR;
+        if (root == null) {
+            this.root = NodeR;
+            NodeR.father = null;
+        } else {
+            boolean isLeft = (DisB == root.left);
+            if (isLeft) {
+                root.left = NodeR;
+            } else {
+                root.right = NodeR;
+            }
+            NodeR.father = root;
+        }
+        NodeR.left = DisB;
+
+        NodeR.bf = 0;
+        DisB.bf = 0;
+    }
+
+    public void RotateLR(Node DisB) {
+        Node NodeL = DisB.left;
+        Node NodeLR = NodeL.right;
+        int lrbf = NodeLR.bf;
+
+        RotateL(NodeL);
+
+        RotateR(DisB);
+
+        if(lrbf == 0){
+            DisB.bf = 0;
+            NodeL.bf = 0;
+            NodeLR.bf = 0;
+        }else if(lrbf == -1){
+            NodeL.bf = NodeLR.bf = 0;
+            DisB.bf = 1;
+        }else if(lrbf == 1){
+            NodeL.bf = -1;
+            NodeLR.bf = DisB.bf = 0;
+        }else{
+            return;
+        }
+    }
+
+    public void RotateRL(Node DisB) {
+        Node NodeR = DisB.right;
+        Node NodeRL = NodeR.left;
+        int rlbf = NodeRL.bf;
+        RotateR(NodeR);
+        RotateL(DisB);
+        if(rlbf == 0){
+            DisB.bf = 0;
+            NodeR.bf = 0;
+            NodeRL.bf = 0;
+        }else if(rlbf == -1){
+            NodeRL.bf = DisB.bf = 0;
+            NodeR.bf = 1;
+        }else if(rlbf == 1){
+            DisB.bf = -1;
+            NodeRL.bf = NodeR.bf = 0;
+        }else {
+            return;
+        }
+    }
+}
+
+class QReader {
+    private BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+    private StringTokenizer tokenizer = new StringTokenizer("");
+
+    private String innerNextLine() {
+        try {
+            return reader.readLine();
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    public boolean hasNext() {
+        while (!tokenizer.hasMoreTokens()) {
+            String nextLine = innerNextLine();
+            if (nextLine == null) {
+                return false;
+            }
+            tokenizer = new StringTokenizer(nextLine);
+        }
+        return true;
+    }
+
+    public String nextLine() {
+        tokenizer = new StringTokenizer("");
+        return innerNextLine();
+    }
+
+    public String next() {
+        hasNext();
+        return tokenizer.nextToken();
+    }
+
+    public int nextInt() {
+        return Integer.parseInt(next());
+    }
+
+    public long nextLong() {
+        return Long.parseLong(next());
+    }
+}
+
+class QWriter implements Closeable {
+    private BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+
+    public void print(Object object) {
+        try {
+            writer.write(object.toString());
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    public void println(Object object) {
+        try {
+            writer.write(object.toString());
+            writer.write("\n");
+        } catch (IOException e) {
+            return;
+        }
+    }
+
+    @Override
+    public void close() {
+        try {
+            writer.close();
+        } catch (IOException e) {
+            return;
+        }
+    }
+}

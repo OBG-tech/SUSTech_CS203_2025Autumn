@@ -1,13 +1,27 @@
 import java.util.Arrays;
+/*
+root-fix o(n)建堆
+从低向上维护堆
+对每个非叶节点下沉操作
+1*log2(n)+2*log2(n-1)+4*log2(n-2)+ ...
 
+BST 二叉搜索树 中序有序。left<root<right 插入o(n)
+极端链表
+
+AVL树（BBST）
+插入，维护子树高度，判断不平衡种类，旋转
+*/
 //TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
 public class Main {
     public static void main(String[] args) {
-        long[] heap = {0, 4, 5, 5, 10, 0, 0, 0, 0, 0, 0, 0, 0};
-        int[] size = {4};
-        System.out.println(Delete(heap,size));
-        System.out.println(Arrays.toString(heap));
+//        AVL avl = new AVL();
+//        avl.Insert(10);
+//        avl.Insert(20);
+//        avl.Insert(30);
+//        avl.Insert(40);
+//        avl.Insert(50);
+//        System.out.println(avl.getRoot().value);
     }
 
     static long Delete(long[] heap, int[] size){
