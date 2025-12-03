@@ -5,25 +5,39 @@ import java.util.StringTokenizer;
 
 public class ProblemE {
     public static void main(String[] args) {
+        QReader in = new QReader();
+        QWriter out = new QWriter();
+
+        int m = in.nextInt();
+        int k = in.nextInt();
+        int[] a = new int[m];
+        int[] n = new int[m - k + 1];
         AVL avl = new AVL();
-        avl.Insert(10);
-        avl.Insert(20);
-        avl.Insert(30);
-        avl.Insert(40);
-        avl.Insert(50);
-        System.out.println(avl.getRoot().value);
+        for (int i = 0; i < m; i++) {
+            a[i] = in.nextInt();
+        }
+        for (int i = 0; i < n.length; i++) {
+            n[i] = in.nextInt();
+        }
+
+        //the first time
+        for(int i = 0; i < k; i++){
+            avl.Insert(a[i]);//o(logn)
+        }
     }
 }
 
 class Node {
     int value;
     int bf;
+    int size;
     Node father;
     Node left;
     Node right;
 
     public Node(int value) {
         this.value = value;
+        this.size = 1;
         this.father = null;
         this.left = null;
         this.right = null;
@@ -33,7 +47,163 @@ class Node {
 class AVL {
     private Node root;
 
-    public Node getRoot(){return root;}
+    public Node getRoot() {
+        return root;
+    }
+
+    public Node find(int value) {
+        Node cur = root;
+        while (cur != null) {
+            if (value < cur.value) {
+                cur = cur.left;
+            } else if (value > cur.value) {
+                cur = cur.right;
+            } else {
+                return cur;
+            }
+        }
+        return null;
+    }
+
+    private void UpdateSize(Node node) {
+        node.size = 1 + size(node.left) + size(node.right);
+    }
+
+    private int size(Node node) {
+        return node == null ? 0 : node.size;
+    }
+
+    public void Delete(int value) {
+        Node cur = find(value);
+        if (cur == null) {
+            return;
+        }
+        //deletion logic to be implemented
+        Node father = cur.father;
+        Node delnode = cur;
+        Node delfather = cur.father;
+
+        if (cur.left == null && cur.right == null) {
+            if (cur == root) {
+                root = null;
+            } else {
+                UpdateBF(father, cur);
+                father = delnode.father;
+                if (father.left == delnode) {
+                    father.left = null;
+                } else {
+                    father.right = null;
+                }
+                delnode = null;
+            }
+        } else if (cur.left != null && cur.right == null) {
+            if (cur == root) {
+                root = cur.left;
+                root.father = null;
+                delnode = null;
+            } else {
+                Node curL = cur.left;
+                UpdateBF(father, cur);
+                curL.father = delnode.father;
+                if (father.left == delnode) {
+                    father.left = curL;
+                } else {
+                    father.right = curL;
+                }
+                delnode = null;
+            }
+        } else if (cur.left == null && cur.right != null) {
+            if (cur == root) {
+                root = cur.right;
+                root.father = null;
+                delnode = null;
+            } else {
+                father = cur.father;
+                Node curR = cur.right;
+                UpdateBF(father, cur);
+                curR.father = delfather;
+                if (delfather.left == delnode) {
+                    delfather.left = curR;
+                } else {
+                    delfather.right = curR;
+                }
+                delnode = null;
+            }
+        } else {
+            Node mostleft = cur.left;
+            while (mostleft != null && mostleft.right != null) {
+                mostleft = mostleft.right;
+            }
+            Node curr = mostleft.left;
+
+            cur.value = mostleft.value;
+            father = mostleft.father;
+
+            UpdateBF(father, mostleft);
+
+            if (mostleft == cur.left) {
+                if (curr != null) {
+                    curr.father = cur;
+                    cur.left = curr;
+                }
+                cur.left = curr;
+            } else {
+                father = mostleft.father;
+                father.right = curr;
+                if (curr != null) {
+                    curr.father = father;
+                }
+                mostleft = null;
+            }
+        }
+    }
+
+    private void UpdateBF(Node father, Node cur) {
+        while (father != null) {
+            if (father.left == cur) {
+                father.bf++;
+            } else {
+                father.bf--;
+            }
+
+            if (father.bf == 1 || father.bf == -1) {
+                break;
+            } else if (father.bf == 0) {
+                cur = father;
+                father = father.father;
+            } else if (father.bf == 2) {
+                if (father.right.bf == 0) {
+                    Node fatherR = father.right;
+                    RotateL(father);
+                    father.bf = 1;
+                    fatherR.bf = -1;
+                    break;
+                } else if (father.right.bf == 1) {
+                    RotateL(father);
+                } else {
+                    RotateRL(father);
+                }
+                cur = father.father;
+                father = cur.father;
+            } else if (father.bf == -2) {
+                if (father.left.bf == 0) {
+                    Node fatherL = father.left;
+                    RotateR(father);
+                    father.bf = -1;
+                    fatherL.bf = 1;
+                    break;
+                } else if (father.left.bf == -1) {
+                    RotateR(father);
+                } else {
+                    RotateLR(father);
+                }
+                cur = father.father;
+                father = cur.father;
+            } else {
+                return;
+            }
+        }
+    }
 
     public void Insert(int value) {
         boolean isLeft = false;
@@ -43,7 +213,6 @@ class AVL {
         }
         //insert
         Node cur = root;
-        Node pre = root;
         Node father = null;
         while (cur != null) {
             if (value < cur.value) {
@@ -82,22 +251,18 @@ class AVL {
             } else if (father.bf == -2 || father.bf == 2) {
                 if (father.bf == 2 && cur.bf == 1) {
                     RotateL(father);
-                }else if(father.bf == -2 && cur.bf == -1){
+                } else if (father.bf == -2 && cur.bf == -1) {
                     RotateR(father);
-                }else if(father.bf == -2 && cur.bf == 1){
+                } else if (father.bf == -2 && cur.bf == 1) {
                     RotateLR(father);
-                }else if(father.bf == 2 && cur.bf == -1){
+                } else if (father.bf == 2 && cur.bf == -1) {
                     RotateRL(father);
-                }else{
-                    return;
                 }
-            }else{
-                return;
             }
         }
     }
 
-    public void RotateR(Node DisB) {
+    private void RotateR(Node DisB) {
         Node root = DisB.father;
         Node NodeL = DisB.left;
         Node NodeY = NodeL.right;
@@ -125,9 +290,11 @@ class AVL {
 
         NodeL.bf = 0;
         DisB.bf = 0;
+        UpdateSize(DisB);
+        UpdateSize(NodeL);
     }
 
-    public void RotateL(Node DisB) {
+    private void RotateL(Node DisB) {
         Node root = DisB.father;
         Node NodeR = DisB.right;
         Node NodeY = NodeR.left;
@@ -155,9 +322,12 @@ class AVL {
 
         NodeR.bf = 0;
         DisB.bf = 0;
+
+        UpdateSize(DisB);
+        UpdateSize(NodeR);
     }
 
-    public void RotateLR(Node DisB) {
+    private void RotateLR(Node DisB) {
         Node NodeL = DisB.left;
         Node NodeLR = NodeL.right;
         int lrbf = NodeLR.bf;
@@ -166,38 +336,38 @@ class AVL {
 
         RotateR(DisB);
 
-        if(lrbf == 0){
+        if (lrbf == 0) {
             DisB.bf = 0;
             NodeL.bf = 0;
             NodeLR.bf = 0;
-        }else if(lrbf == -1){
+        } else if (lrbf == -1) {
             NodeL.bf = NodeLR.bf = 0;
             DisB.bf = 1;
-        }else if(lrbf == 1){
+        } else if (lrbf == 1) {
             NodeL.bf = -1;
             NodeLR.bf = DisB.bf = 0;
-        }else{
+        } else {
             return;
         }
     }
 
-    public void RotateRL(Node DisB) {
+    private void RotateRL(Node DisB) {
         Node NodeR = DisB.right;
         Node NodeRL = NodeR.left;
         int rlbf = NodeRL.bf;
         RotateR(NodeR);
         RotateL(DisB);
-        if(rlbf == 0){
+        if (rlbf == 0) {
             DisB.bf = 0;
             NodeR.bf = 0;
             NodeRL.bf = 0;
-        }else if(rlbf == -1){
+        } else if (rlbf == -1) {
             NodeRL.bf = DisB.bf = 0;
             NodeR.bf = 1;
-        }else if(rlbf == 1){
+        } else if (rlbf == 1) {
             DisB.bf = -1;
             NodeRL.bf = NodeR.bf = 0;
-        }else {
+        } else {
             return;
         }
     }
