@@ -24,6 +24,13 @@ public class ProblemE {
         for(int i = 0; i < k; i++){
             avl.Insert(a[i]);//o(logn)
         }
+        out.println(avl.kthSmallest(n[0]));
+        for(int i = 1; i < n.length; i++){
+            avl.Delete(a[i-1]);//o(logn)
+            avl.Insert(a[i+k-1]);//o(logn)
+            out.println(avl.kthSmallest(n[i]));//o(logn)
+        }
+        out.close();
     }
 }
 
@@ -51,6 +58,24 @@ class AVL {
         return root;
     }
 
+    public int kthSmallest(int k) {
+        Node res = kthSmallest(this.root, k);
+        return res == null ? 0 : res.value;
+    }
+
+    private Node kthSmallest(Node node, int k) {
+        if (node == null) return null;
+
+        int leftSize = size(node.left);
+
+        if (leftSize + 1 == k)
+            return node;
+        else if (leftSize >= k)
+            return kthSmallest(node.left, k);
+        else
+            return kthSmallest(node.right, k - leftSize - 1);
+    }
+
     public Node find(int value) {
         Node cur = root;
         while (cur != null) {
@@ -69,6 +94,13 @@ class AVL {
         node.size = 1 + size(node.left) + size(node.right);
     }
 
+    private void UpdateSizeUpwards(Node node) {
+        while (node != null) {
+            UpdateSize(node);
+            node = node.father;
+        }
+    }
+
     private int size(Node node) {
         return node == null ? 0 : node.size;
     }
@@ -78,10 +110,10 @@ class AVL {
         if (cur == null) {
             return;
         }
-        //deletion logic to be implemented
         Node father = cur.father;
         Node delnode = cur;
         Node delfather = cur.father;
+        Node sizeStart = null;
 
         if (cur.left == null && cur.right == null) {
             if (cur == root) {
@@ -94,12 +126,14 @@ class AVL {
                 } else {
                     father.right = null;
                 }
+                sizeStart = father;
                 delnode = null;
             }
         } else if (cur.left != null && cur.right == null) {
             if (cur == root) {
                 root = cur.left;
                 root.father = null;
+                sizeStart = root;
                 delnode = null;
             } else {
                 Node curL = cur.left;
@@ -110,12 +144,14 @@ class AVL {
                 } else {
                     father.right = curL;
                 }
+                sizeStart = father;
                 delnode = null;
             }
         } else if (cur.left == null && cur.right != null) {
             if (cur == root) {
                 root = cur.right;
                 root.father = null;
+                sizeStart = root;
                 delnode = null;
             } else {
                 father = cur.father;
@@ -127,6 +163,7 @@ class AVL {
                 } else {
                     delfather.right = curR;
                 }
+                sizeStart = delfather;
                 delnode = null;
             }
         } else {
@@ -147,14 +184,20 @@ class AVL {
                     cur.left = curr;
                 }
                 cur.left = curr;
+                sizeStart = cur;
             } else {
                 father = mostleft.father;
                 father.right = curr;
                 if (curr != null) {
                     curr.father = father;
                 }
+                sizeStart = father;
                 mostleft = null;
             }
+        }
+
+        if (sizeStart != null) {
+            UpdateSizeUpwards(sizeStart);
         }
     }
 
@@ -266,7 +309,6 @@ class AVL {
         Node root = DisB.father;
         Node NodeL = DisB.left;
         Node NodeY = NodeL.right;
-        boolean isLeft = (DisB == root.left);
 
         if (NodeY != null) {
             NodeY.father = DisB;
@@ -279,6 +321,7 @@ class AVL {
             this.root = NodeL;
             NodeL.father = null;
         } else {
+            boolean isLeft = (DisB == root.left);
             if (isLeft) {
                 root.left = NodeL;
             } else {
