@@ -7,42 +7,33 @@ public class ProblemF {
         QWriter out = new QWriter();
 
         int n = in.nextInt();
-        AVL avl = new AVL();
+        AVL pets = new AVL();
+        AVL adopters = new AVL();
         long sum = 0;
 
         for (int i = 0; i < n; i++) {
             int type = in.nextInt();
-            if (type == 0) {//pet
-                avl.Insert(in.nextInt());
-                avl.size++;
-            } else if (type == 1) {
-                int adopter = in.nextInt();
-                if (avl.size != 0) {
-                    int leftIndex = avl.Search(adopter);
-                    int left = avl.kthSmallest(leftIndex);
-                    if(left == adopter){
-//                        System.out.println(i + " " + left);
-                        avl.Delete(adopter);
-                        avl.size--;
-                    }else{
-                        int right = avl.kthSmallest(leftIndex + 1);
-                        if(Math.abs(right-adopter)>Math.abs(left-adopter)){
-//                            System.out.println(i + " " + left + " " + right);
-                            avl.Delete(left);
-                            avl.size--;
-                            sum += Math.abs(left - adopter);
-                        } else if (Math.abs(right-adopter)<Math.abs(left-adopter)) {
-//                            System.out.println(i + " " + left + " " + right);
-                            avl.Delete(right);
-                            avl.size--;
-                            sum += Math.abs(right - adopter);
-                        }else{
-//                            System.out.println(i + " " + left + " " + right);
-                            avl.Delete(left);
-                            avl.size--;
-                            sum += Math.abs(left - adopter);
-                        }
-                    }
+            int value = in.nextInt();
+            
+            if (type == 0) {
+                if (adopters.size != 0) {
+                    int nearest = adopters.nearest(value);
+                    adopters.Delete(nearest);
+                    adopters.size--;
+                    sum += Math.abs((long)nearest - value);
+                } else {
+                    pets.Insert(value);
+                    pets.size++;
+                }
+            } else { 
+                if (pets.size != 0) {
+                    int nearest = pets.nearest(value);
+                    pets.Delete(nearest);
+                    pets.size--;
+                    sum += Math.abs((long)nearest - value);
+                } else {
+                    adopters.Insert(value);
+                    adopters.size++;
                 }
             }
         }
@@ -97,20 +88,52 @@ class AVL {
         }
     }
 
-    //the nearest search
-    public int Search(int target) {//left side,return index
-        int left = 1;
-        int right = size;
-        while (left < right) {
-            int mid = (left + right) / 2;
-            int val = kthSmallest(mid);
-            if (val >= target) {
-                right = mid;
+    public Node floorNode(int target) {
+        Node cur = root;
+        Node res = null;
+        while (cur != null) {
+            if (cur.value == target) {
+                return cur;
+            } else if (cur.value < target) {
+                res = cur;
+                cur = cur.right;
             } else {
-                left = mid+1;
+                cur = cur.left;
             }
         }
-        return left-1;
+        return res;
+    }
+
+    public Node ceilNode(int target) {
+        Node cur = root;
+        Node res = null;
+        while (cur != null) {
+            if (cur.value == target) {
+                return cur;
+            } else if (cur.value > target) {
+                res = cur;
+                cur = cur.left;
+            } else {
+                cur = cur.right;
+            }
+        }
+        return res;
+    }
+
+    public int nearest(int target) {
+        Node low = floorNode(target);
+        Node high = ceilNode(target);
+        
+        if (low == null) return high.value;
+        if (high == null) return low.value;
+
+        if (low.value == target) return low.value;
+        
+        int deltaLo = target - low.value;
+        int deltaHi = high.value - target;
+
+        if (deltaLo <= deltaHi) return low.value;
+        return high.value;
     }
 
     public Node find(int value) {
