@@ -2,17 +2,19 @@
 //2、带权/不带权
 //3、有环/无环
 //4、是否联通
-
-//TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
-// 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
+import  java.util.*;
 public class Main {
     public static void main(String[] args) {
-        //TIP 当文本光标位于高亮显示的文本处时按 <shortcut actionId="ShowIntentionActions"/>
-        // 查看 IntelliJ IDEA 建议如何修正。
-//        System.out.printf("Hello and welcome!");
-
         int[] arr = new int[0];
+        int[][] matrix = new int[3][4];
 
-        System.out.println(arr[0]);
+        int[] arr1 = new int[]{1,2,3,4,5,6,7,8,9,10};
+        int[] arr2 = new int[10];
+        arr2 = Arrays.copyOf(arr1, 15);
+//        System.out.print(matrix[0].length);
+        for (int i = 0; i < arr2.length; i++) {
+            System.out.print(arr2[i] + " ");
+        }
     }
+
 }
