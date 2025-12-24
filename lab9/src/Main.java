@@ -7,37 +7,37 @@ public class Main {
     }
 
     //迪杰斯特拉算法
-    static final long INF = Long.MAX_VALUE / 4;
-    static long dijkstra(Graph g, int n) {
-        long[] dist = new long[n + 1];
-        boolean[] vis = new boolean[n + 1];
-        Arrays.fill(dist, INF);
-        dist[1] = 0;
-
-        MinHeap heap = new MinHeap(2 * g.m + 5);
-        heap.push(1, 0);
-
-        while (!heap.isEmpty()) {
-            long[] top = heap.pop();
-            int u = (int) top[0];
-            long du = top[1];
-
-            if (vis[u]) continue;
-            vis[u] = true;
-            if (u == n) return du;
-
-            for (int e = g.head[u]; e != -1; e = g.next[e]) {
-                int v = g.to[e];
-                long w = g.w[e];
-                if (!vis[v] && du + w < dist[v]) {
-                    dist[v] = du + w;
-                    heap.push(v, dist[v]);
-                }
-            }
-        }
-
-        return dist[n];
-    }
+//    static final long INF = Long.MAX_VALUE / 4;
+//    static long dijkstra(Graph g, int n) {
+//        long[] dist = new long[n + 1];
+//        boolean[] vis = new boolean[n + 1];
+//        Arrays.fill(dist, INF);
+//        dist[1] = 0;
+//
+//        MinHeap heap = new MinHeap(2 * g.m + 5);
+//        heap.push(1, 0);
+//
+//        while (!heap.isEmpty()) {
+//            long[] top = heap.pop();
+//            int u = (int) top[0];
+//            long du = top[1];
+//
+//            if (vis[u]) continue;
+//            vis[u] = true;
+//            if (u == n) return du;
+//
+//            for (int e = g.head[u]; e != -1; e = g.next[e]) {
+//                int v = g.to[e];
+//                long w = g.w[e];
+//                if (!vis[v] && du + w < dist[v]) {
+//                    dist[v] = du + w;
+//                    heap.push(v, dist[v]);
+//                }
+//            }
+//        }
+//
+//        return dist[n];
+//    }
 }
 
 //class Graph {
