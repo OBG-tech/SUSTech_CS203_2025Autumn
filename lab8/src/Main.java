@@ -5,16 +5,38 @@
 import  java.util.*;
 public class Main {
     public static void main(String[] args) {
-        int[] arr = new int[0];
-        int[][] matrix = new int[3][4];
 
-        int[] arr1 = new int[]{1,2,3,4,5,6,7,8,9,10};
-        int[] arr2 = new int[10];
-        arr2 = Arrays.copyOf(arr1, 15);
-//        System.out.print(matrix[0].length);
-        for (int i = 0; i < arr2.length; i++) {
-            System.out.print(arr2[i] + " ");
-        }
     }
 
+    static void DFS(Node node, int[] tick, Node[] stack, int[] cur) {
+        stack[cur[0]++] = node;
+        node.isVisited = true;
+        node.inTick = ++tick[0];
+
+        for (int i = 0; i < node.children.size(); i++) {
+            if (!node.children.get(i).isVisited) {
+                DFS(node.children.get(i), tick, stack, cur);
+            }
+        }
+
+        cur[0]--;
+        stack[cur[0]].outTick = ++tick[0];
+        stack[cur[0]] = null;
+    }
 }
+
+class Node {
+    int value;
+    int inTick;
+    int outTick;
+    ArrayList<Node> father;
+    ArrayList<Node> children;
+    boolean isVisited = false;
+
+    public Node(int value) {
+        this.value = value;
+        this.children = new ArrayList<>();
+        this.father = new ArrayList<>();
+    }
+}
+

@@ -1,15 +1,8 @@
-import java.io.*;
-import java.util.*;
-
 public class Main{
     public static void main(String[] args) {
-        QReader in = new QReader();
-        QWriter out = new QWriter();
 
-        int[] arr = {2,4,6,8,10,12,14,16,18,20};
-        int target = 5;
-        System.out.println(SearchLeft(arr, target));
     }
+
     public static int BinarySearch(long[] arr, long target) {
         int low = 0;
         int high = arr.length - 1;
@@ -29,31 +22,63 @@ public class Main{
         return -1;
     }
 
-    public static int SearchLeft(int[] arr, int target) {
-        int l = 0;
-        int r = arr.length;
-        while (l < r) {
-            int mid = (l + r) / 2;
-            if (arr[mid] < target) {
+    // 1) 最大的 < target
+    public static int maxLessThan(long[] a, long target) {
+        int l = 0, r = a.length - 1, ans = -1;
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+            if (a[mid] < target) {
+                ans = mid;
                 l = mid + 1;
             } else {
-                r = mid;
+                r = mid - 1;
             }
         }
-        return l;
+        return ans;
     }
 
-    public static int SearchRight(int[] arr, int target) {
-        int l = 0;
-        int r = arr.length;
-        while (l < r) {
-            int mid = (l + r) / 2;
-            if (arr[mid] <= target) {
+    // 2) 最大的 <= target
+    public static int maxLessOrEqual(long[] a, long target) {
+        int l = 0, r = a.length - 1, ans = -1;
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+            if (a[mid] <= target) {
+                ans = mid;
                 l = mid + 1;
             } else {
-                r = mid;
+                r = mid - 1;
             }
         }
-        return l;
+        return ans;
+    }
+
+    // 3) 最小的 > target
+    public static int minGreaterThan(long[] a, long target) {
+        int l = 0, r = a.length - 1, ans = -1;
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+            if (a[mid] > target) {
+                ans = mid;
+                r = mid - 1;
+            } else {
+                l = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    // 4) 最小的 >= target
+    public static int minGreaterOrEqual(long[] a, long target) {
+        int l = 0, r = a.length - 1, ans = -1;
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+            if (a[mid] >= target) {
+                ans = mid;
+                r = mid - 1;
+            } else {
+                l = mid + 1;
+            }
+        }
+        return ans;
     }
 }
