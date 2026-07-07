@@ -1,93 +1,67 @@
-# DSAA_Lab
+<div align="center">
 
+# SUSTech CS203 (Data Structure and Algorithm Analysis) Repo
 
+</div>
 
-## Getting started
+## 📚 简介
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+**Semester:** 2025 Fall  
+**Lecturer:** Prof. Bo Tang; Yun Shen
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+本仓库记载了2025秋季《数据结构与算法分析》课程的 Lab 练习题及答案（大部分为 Java，少数为 C++）。其中部分代码使用了 AI 工具（主要为 GPT 和 Claude），代码内容仅供参考。
 
-## Add your files
+每个 Lab 目录下包含：
+- `problems.md` - 该 Lab 的所有题目描述
+- `src/` - 题目的解答代码
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## ⚠️ 缺失的题目
+
+以下题目由于时间原因未完成：
+
+| Lab | 缺失 |
+|-----|------|
+| lab6 | ProblemF.java |
+| lab7 | ProblemD.java |
+| lab9 | ProblemF.java |
+
+## 📁 目录结构
 
 ```
-cd existing_repo
-git remote add origin https://mirrors.sustech.edu.cn/git/12413117/dsaa_lab.git
-git branch -M main
-git push -uf origin main
+.
+├── lab0/    # Search, Basic Problems
+├── lab1/    # Binary Search, Counting
+├── lab2/    # Merge, Sorting
+├── lab3/    # Linked List, Sequences
+├── lab4/    # Stack, Queue
+├── lab5/    # String
+├── lab6/    # Binary Tree
+├── lab7/    # Heap, Priority Queue
+├── lab8/    # Graph, Shortest Path
+└── lab9/    # DP, Advanced Topics
 ```
 
-## Integrate with your tools
+## 📖 算法模板 (library.md)
 
-- [ ] [Set up project integrations](https://mirrors.sustech.edu.cn/git/12413117/dsaa_lab/-/settings/integrations)
+[`library.md`](library.md) 是 ACM 离线测试时的 Cheat Sheet，涵盖了整个学期学到的核心算法模板：
 
-## Collaborate with your team
+| 算法 | 说明 |
+|------|------|
+| 快读快写 | QReader / QWriter，大数据量 IO 优化 |
+| 二分查找 | 标准二分 + 四种边界变体 |
+| 归并排序 | Merge Sort 模板 |
+| 栈与队列 | 手写栈、环形队列 |
+| KMP | next 数组构建，字符串匹配 |
+| 堆 | 小顶堆 / 大顶堆，支持动态扩容 |
+| 二叉树 | 前中后序遍历，根据前序+中序构建树 |
+| BFS | 广度优先搜索模板 |
+| DFS | 深度优先搜索，带时间戳 |
+| AVL 树 | 平衡二叉搜索树，支持插入/删除/第 k 小查询 |
+| 图论 | 链式前向星存图 + Dijkstra 最短路 |
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+<div align="center">
+  <p>有问题欢迎提交 Issue</p>
+  <p>如果这个仓库对你有帮助，请给一个 ⭐️ <strong>Star</strong>！</p>
+</div>

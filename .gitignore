@@ -1,0 +1,23 @@
+# Compiled files
+*.exe
+*.class
+
+# Build directories
+target/
+output/
+out/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Scraped data
+problems/
